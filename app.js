@@ -249,7 +249,6 @@ function logout() {
   saveStore(store);
   state.currentUser = null;
   showAuth();
-  renderAllUsersBoards();
 }
 
 /* ---------- attendance / stats ---------- */
@@ -313,50 +312,6 @@ function formatAvgScore(avgScore10) {
   return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
 }
 
-function getAllUsersAttendanceRows() {
-  const store = loadStore();
-  const rows = Object.values(store.users || {}).map((u) => {
-    const att = calcAttendance(store, u.id, state.dateKey);
-    const streak = calcStreak(store, u.id, state.dateKey);
-    const totals = calcTotals(store, u.id);
-    return { id: u.id, name: u.name || u.id, ...att, streak, ...totals };
-  });
-  rows.sort((a, b) => (b.rate - a.rate) || (b.streak - a.streak) || ((b.avgScore10 || 0) - (a.avgScore10 || 0)) || a.name.localeCompare(b.name, "ko"));
-  return rows;
-}
-function renderAllUsersBoards() {
-  const rows = getAllUsersAttendanceRows();
-  const html = rows.length ? rows.map((r) => {
-    const isMe = state.currentUser && state.currentUser.id === r.id;
-    const displayName = maskDisplayName(r.name);
-    const avgText = r.avgScore10 == null ? "평균 -" : `평균 ${formatAvgScore(r.avgScore10)}점`;
-    const accText = r.accuracy == null ? "" : `정답률 ${r.accuracy}%`;
-    return `
-    <div class="user-row ${isMe ? "me" : ""}">
-      <div class="user-row-main">
-        <div class="user-row-name">${escapeHtml(displayName)}${isMe ? ' <span class="me-tag">(나)</span>' : ""}</div>
-        <div class="user-row-id">출석 ${r.attendedCount}/${r.denom || 0}일 · 누적 ${r.totalCorrect}/${r.totalAnswered}</div>
-      </div>
-      <div class="user-row-meta">
-        <span class="pill rate">출석률 ${r.rate}%</span>
-        <span class="pill score">${escapeHtml(avgText)}</span>
-        <span class="pill streak">연속 ${r.streak}일</span>
-        <span class="pill ${r.attendedToday ? "ok" : "no"}">${r.attendedToday ? "오늘 출석" : "오늘 미출석"}</span>
-      </div>
-    </div>
-  `;
-  }).join("") : `<div class="empty-box">아직 가입한 사용자가 없습니다.</div>`;
-
-  const c1 = $("allUsersList");
-  const c2 = $("allUsersList2");
-  if (c1) c1.innerHTML = html;
-  if (c2) c2.innerHTML = html;
-  const n = `${rows.length}명`;
-  if ($("allUsersCount")) $("allUsersCount").textContent = n;
-  if ($("allUsersCount2")) $("allUsersCount2").textContent = n;
-}
-
-/* ---------- question building / leveling ---------- */
 function getUserStage(userId) {
   const store = loadStore();
   const user = getUserData(store, userId);
@@ -499,7 +454,6 @@ function updateTodayStats() {
       ? `오늘 목표 달성 완료! 추가 학습/오답 복습 가능 · 현재 레벨 구성(L1 ${mix[1]} / L2 ${mix[2]} / L3 ${mix[3]})`
       : `오늘 목표: 10문제 (현재 ${Math.min(rec.totalAnswered || 0, 10)}/10) · 쉬운 단어부터 출제`;
   }
-  renderAllUsersBoards();
 }
 function updateProgress() {
   $("currentNum").textContent = String(Math.min(state.currentIndex + 1, QUESTIONS_PER_SET));
@@ -863,7 +817,6 @@ function bindEvents() {
 function start() {
   setHeader();
   bindEvents();
-  renderAllUsersBoards();
 
   const store = loadStore();
   const savedId = store.selectedUserId;
