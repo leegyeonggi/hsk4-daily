@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f6feb" />
+  <title>HSK4 데일리 중국어 10문제</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <p class="eyebrow">삼성전자 내부 HSK 4급 목표</p>
+        <h1>데일리 중국어</h1>
+      </div>
+      <div class="top-right">
+        <div class="date-pill" id="dateText"></div>
+        <button id="changeUserBtn" class="link-btn hidden" type="button">사용자 변경</button>
+      </div>
+    </header>
+
+    <!-- 사용자 선택 화면 -->
+    <section class="card user-select" id="userSelectCard">
+      <p class="label center">누구의 학습인가요?</p>
+      <h2 class="section-title">사용자를 선택하세요</h2>
+      <p class="section-desc">이름을 선택하면 오늘의 10문제가 시작됩니다. 학습 기록은 이 기기에 사용자별로 저장됩니다.</p>
+      <div class="user-list" id="userList">
+        <button type="button" class="user-btn" data-user="leekyungki">
+          <span class="user-avatar">이</span>
+          <span class="user-name">이경기</span>
+        </button>
+        <button type="button" class="user-btn" data-user="kimhyungkeun">
+          <span class="user-avatar">김</span>
+          <span class="user-name">김형근</span>
+        </button>
+        <button type="button" class="user-btn" data-user="kimdaemyung">
+          <span class="user-avatar">김</span>
+          <span class="user-name">김대명</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 학습 화면 -->
+    <div id="studyArea" class="hidden">
+      <section class="status card">
+        <div class="status-row">
+          <div>
+            <p class="label">학습자</p>
+            <p class="user-current" id="currentUserName">-</p>
+          </div>
+          <div class="score-box">
+            <p class="label">오늘 누적</p>
+            <p class="progress-text"><span id="todayCorrect">0</span> / <span id="todayAnswered">0</span></p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <p class="stat-label">출석률</p>
+            <p class="stat-value" id="attendanceRate">0%</p>
+            <p class="stat-sub" id="attendanceDetail">0/0일</p>
+          </div>
+          <div class="stat-item">
+            <p class="stat-label">연속 출석</p>
+            <p class="stat-value"><span id="streakNumTop">0</span>일</p>
+            <p class="stat-sub" id="todayStatus">오늘 미출석</p>
+          </div>
+          <div class="stat-item">
+            <p class="stat-label">오답 노트</p>
+            <p class="stat-value"><span id="wrongBankCount">0</span>개</p>
+            <p class="stat-sub">복습 대기 단어</p>
+          </div>
+        </div>
+
+        <div class="status-row bottom">
+          <div>
+            <p class="label">이번 세트 진행</p>
+            <p class="progress-text"><span id="currentNum">1</span> / <span id="totalNum">10</span></p>
+          </div>
+          <div class="score-box">
+            <p class="label">이번 세트 점수</p>
+            <p class="progress-text"><span id="scoreNum">0</span>점</p>
+          </div>
+        </div>
+        <div class="progress-bar" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="status-actions">
+          <p class="goal-note" id="goalNote">오늘 목표: 10문제</p>
+          <button id="reviewWrongBtn" class="mini-btn" type="button">오답 복습(재시험)</button>
+        </div>
+      </section>
+
+      <main class="card quiz" id="quizCard">
+        <p class="label center" id="quizModeLabel">한자를 보고 알맞은 한국어 뜻을 고르세요</p>
+        <div class="question-block">
+          <p class="hanzi" id="hanzi">加载中...</p>
+          <p class="pinyin" id="pinyin"></p>
+          <p class="word-meta" id="wordMeta">정답을 선택하면 뜻과 발음이 표시됩니다.</p>
+        </div>
+
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <div class="answer-reveal hidden" id="answerReveal"></div>
+
+        <div class="actions">
+          <button id="nextBtn" class="btn primary" disabled>다음 문제</button>
+        </div>
+      </main>
+
+      <section class="card result hidden" id="resultCard">
+        <p class="label center" id="resultLabel">오늘 학습 완료</p>
+        <h2 class="result-title" id="resultTitle">수고했어요!</h2>
+        <p class="result-score"><span id="finalScore">0</span> / 10</p>
+        <p class="result-msg" id="resultMsg"></p>
+        <div class="result-meta">
+          <p>오늘 날짜: <strong id="resultDate"></strong></p>
+          <p>연속 출석: <strong id="streakNum">0</strong>일</p>
+          <p>출석률: <strong id="resultAttendance">0%</strong></p>
+          <p>오늘 누적: <strong id="resultTotal">0 / 0</strong></p>
+        </div>
+        <div class="wrong-list-wrap" id="wrongWrap">
+          <h3>다시 볼 단어</h3>
+          <ul class="wrong-list" id="wrongList"></ul>
+        </div>
+        <div class="result-actions">
+          <button id="moreBtn" class="btn primary">추가 10문제 풀기</button>
+          <button id="reviewWrongBtnResult" class="btn secondary">오답 복습(재시험)</button>
+          <button id="reviewBtn" class="btn secondary">이번 10문제 다시 풀기</button>
+        </div>
+        <p class="small-note">* "추가 10문제"는 새 문제로 계속 학습합니다. "오답 복습(재시험)"은 틀렸던 단어를 다시 풀어봅니다. "다시 풀기"는 이번 세트를 같은 문제로 재시험합니다.</p>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <p>매일 10문제 · HSK4 핵심 어휘 연습</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
