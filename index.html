@@ -19,28 +19,63 @@
       </div>
       <div class="top-right">
         <div class="date-pill" id="dateText"></div>
-        <button id="changeUserBtn" class="link-btn hidden" type="button">사용자 변경</button>
+        <button id="logoutBtn" class="link-btn hidden" type="button">로그아웃</button>
       </div>
     </header>
 
-    <!-- 사용자 선택 화면 -->
-    <section class="card user-select" id="userSelectCard">
-      <p class="label center">누구의 학습인가요?</p>
-      <h2 class="section-title">사용자를 선택하세요</h2>
-      <p class="section-desc">이름을 선택하면 오늘의 10문제가 시작됩니다. 학습 기록은 이 기기에 사용자별로 저장됩니다.</p>
-      <div class="user-list" id="userList">
-        <button type="button" class="user-btn" data-user="leekyungki">
-          <span class="user-avatar">이</span>
-          <span class="user-name">이경기</span>
-        </button>
-        <button type="button" class="user-btn" data-user="kimhyungkeun">
-          <span class="user-avatar">김</span>
-          <span class="user-name">김형근</span>
-        </button>
-        <button type="button" class="user-btn" data-user="kimdaemyung">
-          <span class="user-avatar">김</span>
-          <span class="user-name">김대명</span>
-        </button>
+    <!-- 로그인 / 회원가입 -->
+    <section class="card auth-card" id="authCard">
+      <p class="label center">누구나 가입해서 사용 가능 (승인 없음)</p>
+      <h2 class="section-title">로그인 / 회원가입</h2>
+      <p class="section-desc">아이디와 비밀번호로 로그인합니다. 같은 기기/브라우저에서는 가입한 사용자 목록과 출석률을 함께 볼 수 있습니다.</p>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabLogin">로그인</button>
+        <button type="button" class="tab-btn" id="tabSignup">회원가입</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" autocomplete="on">
+        <label class="field">
+          <span>아이디</span>
+          <input id="loginId" type="text" maxlength="20" placeholder="아이디 입력" autocomplete="username" />
+        </label>
+        <label class="field">
+          <span>비밀번호</span>
+          <input id="loginPw" type="password" maxlength="30" placeholder="비밀번호 입력" autocomplete="current-password" />
+        </label>
+        <p class="form-msg" id="loginMsg"></p>
+        <button type="submit" class="btn primary full">로그인</button>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden" autocomplete="off">
+        <label class="field">
+          <span>이름 (화면에 표시)</span>
+          <input id="signupName" type="text" maxlength="20" placeholder="예: 홍길동" />
+        </label>
+        <label class="field">
+          <span>아이디</span>
+          <input id="signupId" type="text" maxlength="20" placeholder="영문/숫자 3~20자" />
+        </label>
+        <label class="field">
+          <span>비밀번호</span>
+          <input id="signupPw" type="password" maxlength="30" placeholder="4자 이상" />
+        </label>
+        <label class="field">
+          <span>비밀번호 확인</span>
+          <input id="signupPw2" type="password" maxlength="30" placeholder="비밀번호 다시 입력" />
+        </label>
+        <p class="form-msg" id="signupMsg"></p>
+        <button type="submit" class="btn primary full">회원가입</button>
+      </form>
+
+      <div class="all-users-panel">
+        <div class="panel-head">
+          <h3>전체 사용자 출석률</h3>
+          <span class="panel-sub" id="allUsersCount">0명</span>
+        </div>
+        <div id="allUsersList" class="all-users-list">
+          <div class="empty-box">아직 가입한 사용자가 없습니다.</div>
+        </div>
       </div>
     </section>
 
@@ -51,6 +86,7 @@
           <div>
             <p class="label">학습자</p>
             <p class="user-current" id="currentUserName">-</p>
+            <p class="user-id-sub" id="currentUserId"></p>
           </div>
           <div class="score-box">
             <p class="label">오늘 누적</p>
@@ -60,7 +96,7 @@
 
         <div class="stats-grid">
           <div class="stat-item">
-            <p class="stat-label">출석률</p>
+            <p class="stat-label">내 출석률</p>
             <p class="stat-value" id="attendanceRate">0%</p>
             <p class="stat-sub" id="attendanceDetail">0/0일</p>
           </div>
@@ -98,6 +134,10 @@
       <main class="card quiz" id="quizCard">
         <p class="label center" id="quizModeLabel">한자를 보고 알맞은 한국어 뜻을 고르세요</p>
         <div class="question-block">
+          <div class="meta-badges">
+            <span class="badge" id="levelBadge">레벨 1</span>
+            <span class="badge muted" id="setBadge">데일리</span>
+          </div>
           <p class="hanzi" id="hanzi">加载中...</p>
           <p class="pinyin" id="pinyin"></p>
           <p class="word-meta" id="wordMeta">정답을 선택하면 뜻과 발음이 표시됩니다.</p>
@@ -121,7 +161,7 @@
         <div class="result-meta">
           <p>오늘 날짜: <strong id="resultDate"></strong></p>
           <p>연속 출석: <strong id="streakNum">0</strong>일</p>
-          <p>출석률: <strong id="resultAttendance">0%</strong></p>
+          <p>내 출석률: <strong id="resultAttendance">0%</strong></p>
           <p>오늘 누적: <strong id="resultTotal">0 / 0</strong></p>
         </div>
         <div class="wrong-list-wrap" id="wrongWrap">
@@ -135,10 +175,21 @@
         </div>
         <p class="small-note">* "추가 10문제"는 새 문제로 계속 학습합니다. "오답 복습(재시험)"은 틀렸던 단어를 다시 풀어봅니다. "다시 풀기"는 이번 세트를 같은 문제로 재시험합니다.</p>
       </section>
+
+      <section class="card board-card">
+        <div class="panel-head">
+          <h3>전체 사용자 출석률</h3>
+          <span class="panel-sub" id="allUsersCount2">0명</span>
+        </div>
+        <p class="board-note">같은 기기/브라우저에서 가입된 사용자 기준으로 표시됩니다.</p>
+        <div id="allUsersList2" class="all-users-list">
+          <div class="empty-box">아직 가입한 사용자가 없습니다.</div>
+        </div>
+      </section>
     </div>
 
     <footer class="footer">
-      <p>매일 10문제 · HSK4 핵심 어휘 연습</p>
+      <p>매일 10문제 · HSK4 핵심 어휘 연습 · 쉬운 단어부터 레벨업</p>
     </footer>
   </div>
 
