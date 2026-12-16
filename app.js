@@ -283,31 +283,69 @@ function calcAttendance(store, userId, dateKey) {
   const rate = denom > 0 ? Math.round((attendedCount / denom) * 100) : 0;
   return { attendedCount, denom, rate, attendedToday: !!(days[dateKey] && days[dateKey].completedDaily) };
 }
+function maskDisplayName(name) {
+  const s = String(name || "").trim();
+  if (!s) return "익명";
+  const chars = Array.from(s); // handle unicode
+  if (chars.length === 1) return chars[0] + "*";
+  if (chars.length === 2) return chars[0] + "*";
+  // keep first char, mask the rest (e.g. 이경기 -> 이**)
+  return chars[0] + "*".repeat(chars.length - 1);
+}
+
+function calcTotals(store, userId) {
+  const user = getUserData(store, userId);
+  const days = user.days || {};
+  let totalCorrect = 0, totalAnswered = 0;
+  for (const k of Object.keys(days)) {
+    totalCorrect += Number(days[k].totalCorrect || 0);
+    totalAnswered += Number(days[k].totalAnswered || 0);
+  }
+  const avgScore10 = totalAnswered > 0 ? (totalCorrect / totalAnswered) * 10 : null; // 10점 만점 환산
+  const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : null;
+  return { totalCorrect, totalAnswered, avgScore10, accuracy };
+}
+
+function formatAvgScore(avgScore10) {
+  if (avgScore10 == null || Number.isNaN(avgScore10)) return "-";
+  // show one decimal when needed
+  const rounded = Math.round(avgScore10 * 10) / 10;
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
+
 function getAllUsersAttendanceRows() {
   const store = loadStore();
   const rows = Object.values(store.users || {}).map((u) => {
     const att = calcAttendance(store, u.id, state.dateKey);
     const streak = calcStreak(store, u.id, state.dateKey);
-    return { id: u.id, name: u.name || u.id, ...att, streak };
+    const totals = calcTotals(store, u.id);
+    return { id: u.id, name: u.name || u.id, ...att, streak, ...totals };
   });
-  rows.sort((a, b) => (b.rate - a.rate) || (b.streak - a.streak) || (b.attendedCount - a.attendedCount) || a.name.localeCompare(b.name, "ko"));
+  rows.sort((a, b) => (b.rate - a.rate) || (b.streak - a.streak) || ((b.avgScore10 || 0) - (a.avgScore10 || 0)) || a.name.localeCompare(b.name, "ko"));
   return rows;
 }
 function renderAllUsersBoards() {
   const rows = getAllUsersAttendanceRows();
-  const html = rows.length ? rows.map((r) => `
-    <div class="user-row">
+  const html = rows.length ? rows.map((r) => {
+    const isMe = state.currentUser && state.currentUser.id === r.id;
+    const displayName = maskDisplayName(r.name);
+    const avgText = r.avgScore10 == null ? "평균 -" : `평균 ${formatAvgScore(r.avgScore10)}점`;
+    const accText = r.accuracy == null ? "" : `정답률 ${r.accuracy}%`;
+    return `
+    <div class="user-row ${isMe ? "me" : ""}">
       <div class="user-row-main">
-        <div class="user-row-name">${escapeHtml(r.name)}</div>
-        <div class="user-row-id">@${escapeHtml(r.id)} · 출석 ${r.attendedCount}/${r.denom || 0}일</div>
+        <div class="user-row-name">${escapeHtml(displayName)}${isMe ? ' <span class="me-tag">(나)</span>' : ""}</div>
+        <div class="user-row-id">출석 ${r.attendedCount}/${r.denom || 0}일 · 누적 ${r.totalCorrect}/${r.totalAnswered}</div>
       </div>
       <div class="user-row-meta">
         <span class="pill rate">출석률 ${r.rate}%</span>
+        <span class="pill score">${escapeHtml(avgText)}</span>
         <span class="pill streak">연속 ${r.streak}일</span>
         <span class="pill ${r.attendedToday ? "ok" : "no"}">${r.attendedToday ? "오늘 출석" : "오늘 미출석"}</span>
       </div>
     </div>
-  `).join("") : `<div class="empty-box">아직 가입한 사용자가 없습니다.</div>`;
+  `;
+  }).join("") : `<div class="empty-box">아직 가입한 사용자가 없습니다.</div>`;
 
   const c1 = $("allUsersList");
   const c2 = $("allUsersList2");
@@ -482,17 +520,33 @@ function formatCharGloss(chars) {
   if (!chars || !chars.length) return "";
   return chars.map((ch) => `${ch.c}(${ch.p} ${ch.m})`).join(" · ");
 }
-function renderQuestionMeta(q, revealed) {
+function renderQuestionMeta(q, show) {
   const meta = $("wordMeta");
-  if (!q) { meta.textContent = ""; return; }
+  const btn = $("hintBtn");
+  if (!q) { meta.textContent = ""; meta.classList.add("hidden"); if (btn) btn.classList.add("hidden"); return; }
   const gloss = formatCharGloss(q.chars);
-  meta.textContent = gloss ? `한자 풀이: ${gloss}` : (revealed ? "한자 풀이 정보가 없습니다." : "");
+
+  if (!gloss) {
+    if (btn) { btn.classList.add("hidden"); btn.disabled = true; }
+    meta.textContent = show ? "한자 풀이 정보가 없습니다." : "";
+    meta.classList.toggle("hidden", !show);
+    return;
+  }
+
+  if (btn) {
+    btn.classList.remove("hidden");
+    btn.disabled = false;
+    btn.textContent = show ? "한자 풀이 숨기기" : "한자 풀이 힌트 보기";
+  }
+  meta.textContent = `한자 풀이: ${gloss}`;
+  meta.classList.toggle("hidden", !show);
 }
 
 function renderQuestion() {
   const q = state.questions[state.currentIndex];
   if (!q) return;
   state.answered = false;
+  state.hintShown = false;
   $("feedback").textContent = "";
   $("feedback").className = "feedback";
   $("answerReveal").classList.add("hidden");
@@ -545,6 +599,7 @@ function onSelectOption(selectedMeaning, selectedBtn) {
     ${gloss ? `<div style="margin-top:4px; font-size:12px; color:#5f7187;">한자 풀이: ${escapeHtml(gloss)}</div>` : ""}
   `;
   reveal.classList.remove("hidden");
+  state.hintShown = true;
   renderQuestionMeta(q, true);
 
   const store = loadStore();
@@ -793,6 +848,16 @@ function bindEvents() {
   $("reviewBtn").addEventListener("click", startReviewSet);
   $("reviewWrongBtn").addEventListener("click", startWrongReview);
   $("reviewWrongBtnResult").addEventListener("click", startWrongReview);
+
+  const hintBtn = $("hintBtn");
+  if (hintBtn) {
+    hintBtn.addEventListener("click", () => {
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+      state.hintShown = !state.hintShown;
+      renderQuestionMeta(q, state.hintShown);
+    });
+  }
 }
 
 function start() {
