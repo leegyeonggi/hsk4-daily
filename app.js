@@ -9,77 +9,41 @@
 const QUESTIONS_PER_SET = 10;
 const STORAGE_KEY = "hsk4_daily_quiz_v3";
 
-const DIALOGUE_IMAGES = [
-  "images/dialogue/20261217_041548.jpg",
-  "images/dialogue/20261217_041551.jpg",
-  "images/dialogue/20261217_041556.jpg",
-  "images/dialogue/20261217_041602.jpg",
-  "images/dialogue/20261217_041607.jpg",
-  "images/dialogue/20261217_041612.jpg",
-  "images/dialogue/20261217_041621.jpg",
-  "images/dialogue/20261217_041630.jpg",
-  "images/dialogue/20261217_041636.jpg",
-  "images/dialogue/20261217_041642.jpg",
-  "images/dialogue/20261217_041648.jpg",
-  "images/dialogue/20261217_041653.jpg",
-  "images/dialogue/20261217_041702.jpg",
-  "images/dialogue/20261217_041705.jpg",
-  "images/dialogue/20261217_041712.jpg",
-  "images/dialogue/20261217_041715.jpg",
-  "images/dialogue/20261217_041721.jpg",
-  "images/dialogue/20261217_041724.jpg",
-  "images/dialogue/20261217_041731.jpg",
-  "images/dialogue/20261217_041735.jpg",
-  "images/dialogue/20261217_041740.jpg",
-  "images/dialogue/20261217_041743.jpg",
-  "images/dialogue/20261217_041748.jpg",
-  "images/dialogue/20261217_041752.jpg",
-  "images/dialogue/20261217_041756.jpg",
-  "images/dialogue/20261217_041802.jpg",
-  "images/dialogue/20261217_041806.jpg",
-  "images/dialogue/20261217_041810.jpg",
-  "images/dialogue/20261217_041814.jpg",
-  "images/dialogue/20261217_041819.jpg",
-  "images/dialogue/20261217_041822.jpg",
-  "images/dialogue/20261217_041827.jpg",
-  "images/dialogue/20261217_041830.jpg"
-];
-
 // Curated dialogue questions (based on user-provided material) with local photo/illustration mapping.
 const DIALOGUE_BANK = [
-  { id:"d1", level:1, image:DIALOGUE_IMAGES[0], imageCaption:"상황 그림(로컬 사진)", prompt:"그림을 보고 알맞은 대답을 고르세요.", question:"男人在运动吗？", pinyin:"Nánrén zài yùndòng ma?", ko:"남자가 운동하고 있나요?", answerZh:"不是。男人在吃东西。", answerPinyin:"Bú shì. Nánrén zài chī dōngxi.", answerKo:"아닙니다. 남자는 음식을 먹고 있습니다.", options:[{zh:"不是。男人在吃东西。",pinyin:"Bú shì. Nánrén zài chī dōngxi.",ko:"아닙니다. 남자는 음식을 먹고 있습니다."},{zh:"是的，他在跑步。",pinyin:"Shì de, tā zài pǎobù.",ko:"네, 그는 달리고 있어요."},{zh:"不是，他在打篮球。",pinyin:"Bú shì, tā zài dǎ lánqiú.",ko:"아닙니다, 그는 농구를 하고 있어요."},{zh:"他在游泳。",pinyin:"Tā zài yóuyǒng.",ko:"그는 수영하고 있어요."}] },
-  { id:"d2", level:1, image:DIALOGUE_IMAGES[0], imageCaption:"상황 그림(로컬 사진)", prompt:"비교 표현을 고르세요.", question:"谁的雨伞比较短？", pinyin:"Shéi de yǔsǎn bǐjiào duǎn?", ko:"누구의 우산이 비교적 짧나요?", answerZh:"男人的雨伞比较短。", answerPinyin:"Nánrén de yǔsǎn bǐjiào duǎn.", answerKo:"남자의 우산이 비교적 짧습니다.", options:[{zh:"男人的雨伞比较短。",pinyin:"Nánrén de yǔsǎn bǐjiào duǎn.",ko:"남자의 우산이 비교적 짧습니다."},{zh:"女人的雨伞比较短。",pinyin:"Nǚrén de yǔsǎn bǐjiào duǎn.",ko:"여자의 우산이 비교적 짧습니다."},{zh:"两个人的雨伞都很短。",pinyin:"Liǎng gè rén de yǔsǎn dōu hěn duǎn.",ko:"두 사람의 우산 모두 아주 짧습니다."},{zh:"男人的雨伞比较长。",pinyin:"Nánrén de yǔsǎn bǐjiào cháng.",ko:"남자의 우산이 비교적 깁니다."}] },
-  { id:"d3", level:1, image:DIALOGUE_IMAGES[0], imageCaption:"상황 그림(로컬 사진)", prompt:"가격 표현을 고르세요.", question:"牛肉多少钱一斤？", pinyin:"Niúròu duōshao qián yì jīn?", ko:"소고기는 한 근에 얼마인가요?", answerZh:"牛肉三十四块钱一斤。", answerPinyin:"Niúròu sānshísì kuài qián yì jīn.", answerKo:"소고기는 한 근에 34위안입니다.", options:[{zh:"牛肉三十四块钱一斤。",pinyin:"Niúròu sānshísì kuài qián yì jīn.",ko:"소고기는 한 근에 34위안입니다."},{zh:"牛肉二十四块钱一斤。",pinyin:"Niúròu èrshísì kuài qián yì jīn.",ko:"소고기는 한 근에 24위안입니다."},{zh:"牛肉四十三块钱一斤。",pinyin:"Niúròu sìshísān kuài qián yì jīn.",ko:"소고기는 한 근에 43위안입니다."},{zh:"牛肉三十四块钱两斤。",pinyin:"Niúròu sānshísì kuài qián liǎng jīn.",ko:"소고기는 두 근에 34위안입니다."}] },
+  { id:"d1", level:1, prompt:"그림을 보고 알맞은 대답을 고르세요.", question:"男人在运动吗？", pinyin:"Nánrén zài yùndòng ma?", ko:"남자가 운동하고 있나요?", answerZh:"不是。男人在吃东西。", answerPinyin:"Bú shì. Nánrén zài chī dōngxi.", answerKo:"아닙니다. 남자는 음식을 먹고 있습니다.", options:[{zh:"不是。男人在吃东西。",pinyin:"Bú shì. Nánrén zài chī dōngxi.",ko:"아닙니다. 남자는 음식을 먹고 있습니다."},{zh:"是的，他在跑步。",pinyin:"Shì de, tā zài pǎobù.",ko:"네, 그는 달리고 있어요."},{zh:"不是，他在打篮球。",pinyin:"Bú shì, tā zài dǎ lánqiú.",ko:"아닙니다, 그는 농구를 하고 있어요."},{zh:"他在游泳。",pinyin:"Tā zài yóuyǒng.",ko:"그는 수영하고 있어요."}] },
+  { id:"d2", level:1, prompt:"비교 표현을 고르세요.", question:"谁的雨伞比较短？", pinyin:"Shéi de yǔsǎn bǐjiào duǎn?", ko:"누구의 우산이 비교적 짧나요?", answerZh:"男人的雨伞比较短。", answerPinyin:"Nánrén de yǔsǎn bǐjiào duǎn.", answerKo:"남자의 우산이 비교적 짧습니다.", options:[{zh:"男人的雨伞比较短。",pinyin:"Nánrén de yǔsǎn bǐjiào duǎn.",ko:"남자의 우산이 비교적 짧습니다."},{zh:"女人的雨伞比较短。",pinyin:"Nǚrén de yǔsǎn bǐjiào duǎn.",ko:"여자의 우산이 비교적 짧습니다."},{zh:"两个人的雨伞都很短。",pinyin:"Liǎng gè rén de yǔsǎn dōu hěn duǎn.",ko:"두 사람의 우산 모두 아주 짧습니다."},{zh:"男人的雨伞比较长。",pinyin:"Nánrén de yǔsǎn bǐjiào cháng.",ko:"남자의 우산이 비교적 깁니다."}] },
+  { id:"d3", level:1, prompt:"가격 표현을 고르세요.", question:"牛肉多少钱一斤？", pinyin:"Niúròu duōshao qián yì jīn?", ko:"소고기는 한 근에 얼마인가요?", answerZh:"牛肉三十四块钱一斤。", answerPinyin:"Niúròu sānshísì kuài qián yì jīn.", answerKo:"소고기는 한 근에 34위안입니다.", options:[{zh:"牛肉三十四块钱一斤。",pinyin:"Niúròu sānshísì kuài qián yì jīn.",ko:"소고기는 한 근에 34위안입니다."},{zh:"牛肉二十四块钱一斤。",pinyin:"Niúròu èrshísì kuài qián yì jīn.",ko:"소고기는 한 근에 24위안입니다."},{zh:"牛肉四十三块钱一斤。",pinyin:"Niúròu sìshísān kuài qián yì jīn.",ko:"소고기는 한 근에 43위안입니다."},{zh:"牛肉三十四块钱两斤。",pinyin:"Niúròu sānshísì kuài qián liǎng jīn.",ko:"소고기는 두 근에 34위안입니다."}] },
 
-  { id:"d4", level:1, image:DIALOGUE_IMAGES[7], imageCaption:"8회 대화 장면(로컬 사진)", prompt:"위치 질문에 답해 보세요.", question:"小狗在哪儿？", pinyin:"Xiǎogǒu zài nǎr?", ko:"강아지는 어디에 있나요?", answerZh:"小狗在门前面。", answerPinyin:"Xiǎogǒu zài mén qiánmiàn.", answerKo:"강아지는 문 앞에 있습니다.", options:[{zh:"小狗在门前面。",pinyin:"Xiǎogǒu zài mén qiánmiàn.",ko:"강아지는 문 앞에 있습니다."},{zh:"小狗在桌子下面。",pinyin:"Xiǎogǒu zài zhuōzi xiàmiàn.",ko:"강아지는 책상 아래에 있습니다."},{zh:"小狗在椅子上面。",pinyin:"Xiǎogǒu zài yǐzi shàngmiàn.",ko:"강아지는 의자 위에 있습니다."},{zh:"小狗在商店里。",pinyin:"Xiǎogǒu zài shāngdiàn lǐ.",ko:"강아지는 가게 안에 있습니다."}] },
-  { id:"d5", level:1, image:DIALOGUE_IMAGES[7], imageCaption:"8회 대화 장면(로컬 사진)", prompt:"선물/행동 표현을 고르세요.", question:"男人送给女孩子什么？", pinyin:"Nánrén sòng gěi nǚ háizi shénme?", ko:"남자가 여자아이에게 무엇을 선물하나요?", answerZh:"男人送给女孩子一顶帽子。", answerPinyin:"Nánrén sòng gěi nǚ háizi yì dǐng màozi.", answerKo:"남자가 여자아이에게 모자 하나를 선물합니다.", options:[{zh:"男人送给女孩子一顶帽子。",pinyin:"Nánrén sòng gěi nǚ háizi yì dǐng màozi.",ko:"남자가 여자아이에게 모자 하나를 선물합니다."},{zh:"男人送给女孩子一本书。",pinyin:"Nánrén sòng gěi nǚ háizi yì běn shū.",ko:"남자가 여자아이에게 책 한 권을 선물합니다."},{zh:"男人送给女孩子一部手机。",pinyin:"Nánrén sòng gěi nǚ háizi yí bù shǒujī.",ko:"남자가 여자아이에게 휴대폰 한 대를 선물합니다."},{zh:"男人送给女孩子一束花。",pinyin:"Nánrén sòng gěi nǚ háizi yí shù huā.",ko:"남자가 여자아이에게 꽃다발을 선물합니다."}] },
-  { id:"d6", level:1, image:DIALOGUE_IMAGES[7], imageCaption:"8회 대화 장면(로컬 사진)", prompt:"가격을 고르세요.", question:"大杯的咖啡多少钱？", pinyin:"Dà bēi de kāfēi duōshao qián?", ko:"큰 컵 커피는 얼마인가요?", answerZh:"大杯的咖啡三十二块钱。", answerPinyin:"Dà bēi de kāfēi sānshí'èr kuài qián.", answerKo:"큰 컵 커피는 32위안입니다.", options:[{zh:"大杯的咖啡三十二块钱。",pinyin:"Dà bēi de kāfēi sānshí'èr kuài qián.",ko:"큰 컵 커피는 32위안입니다."},{zh:"大杯的咖啡二十三块钱。",pinyin:"Dà bēi de kāfēi èrshísān kuài qián.",ko:"큰 컵 커피는 23위안입니다."},{zh:"大杯的咖啡三十二块钱两杯。",pinyin:"Dà bēi de kāfēi sānshí'èr kuài qián liǎng bēi.",ko:"큰 컵 커피 두 잔이 32위안입니다."},{zh:"大杯的咖啡三十块钱。",pinyin:"Dà bēi de kāfēi sānshí kuài qián.",ko:"큰 컵 커피는 30위안입니다."}] },
-  { id:"d7", level:1, image:DIALOGUE_IMAGES[7], imageCaption:"8회 대화 장면(로컬 사진)", prompt:"상황을 보고 맞는 답을 고르세요.", question:"女的在做菜吗？", pinyin:"Nǚ de zài zuò cài ma?", ko:"여자는 요리를 하고 있나요?", answerZh:"不是，女的在看报纸。", answerPinyin:"Bú shì, nǚ de zài kàn bàozhǐ.", answerKo:"아닙니다, 여자는 신문을 보고 있습니다.", options:[{zh:"不是，女的在看报纸。",pinyin:"Bú shì, nǚ de zài kàn bàozhǐ.",ko:"아닙니다, 여자는 신문을 보고 있습니다."},{zh:"是的，女的在做菜。",pinyin:"Shì de, nǚ de zài zuò cài.",ko:"네, 여자는 요리하고 있어요."},{zh:"不是，女的在洗手。",pinyin:"Bú shì, nǚ de zài xǐshǒu.",ko:"아닙니다, 여자는 손을 씻고 있어요."},{zh:"不是，女的在打电话。",pinyin:"Bú shì, nǚ de zài dǎ diànhuà.",ko:"아닙니다, 여자는 전화하고 있어요."}] },
-  { id:"d8", level:1, image:DIALOGUE_IMAGES[7], imageCaption:"8회/9회 대화 장면(로컬 사진)", prompt:"위치 표현을 고르세요.", question:"眼镜的旁边有什么？", pinyin:"Yǎnjìng de pángbiān yǒu shénme?", ko:"안경 옆에 무엇이 있나요?", answerZh:"眼镜的旁边有报纸。", answerPinyin:"Yǎnjìng de pángbiān yǒu bàozhǐ.", answerKo:"안경 옆에 신문이 있습니다.", options:[{zh:"眼镜的旁边有报纸。",pinyin:"Yǎnjìng de pángbiān yǒu bàozhǐ.",ko:"안경 옆에 신문이 있습니다."},{zh:"眼镜的旁边有手机。",pinyin:"Yǎnjìng de pángbiān yǒu shǒujī.",ko:"안경 옆에 휴대폰이 있습니다."},{zh:"眼镜的旁边有椅子。",pinyin:"Yǎnjìng de pángbiān yǒu yǐzi.",ko:"안경 옆에 의자가 있습니다."},{zh:"眼镜的旁边有电脑。",pinyin:"Yǎnjìng de pángbiān yǒu diànnǎo.",ko:"안경 옆에 컴퓨터가 있습니다."}] },
-  { id:"d9", level:1, image:DIALOGUE_IMAGES[2], imageCaption:"10회 대화 장면(로컬 사진)", prompt:"어느 것이 더 비싼지 고르세요.", question:"哪种东西比较贵？", pinyin:"Nǎ zhǒng dōngxi bǐjiào guì?", ko:"어느 물건이 비교적 비싼가요?", answerZh:"照相机比较贵。", answerPinyin:"Zhàoxiàngjī bǐjiào guì.", answerKo:"카메라가 비교적 비쌉니다.", options:[{zh:"照相机比较贵。",pinyin:"Zhàoxiàngjī bǐjiào guì.",ko:"카메라가 비교적 비쌉니다."},{zh:"水比较贵。",pinyin:"Shuǐ bǐjiào guì.",ko:"물이 비교적 비쌉니다."},{zh:"铅笔比较贵。",pinyin:"Qiānbǐ bǐjiào guì.",ko:"연필이 비교적 비쌉니다."},{zh:"报纸比较贵。",pinyin:"Bàozhǐ bǐjiào guì.",ko:"신문이 비교적 비쌉니다."}] },
-  { id:"d10", level:1, image:DIALOGUE_IMAGES[2], imageCaption:"10회 대화 장면(로컬 사진)", prompt:"장소를 고르세요.", question:"她们在哪儿？", pinyin:"Tāmen zài nǎr?", ko:"그녀들은 어디에 있나요?", answerZh:"她们在超市。", answerPinyin:"Tāmen zài chāoshì.", answerKo:"그녀들은 마트에 있습니다.", options:[{zh:"她们在超市。",pinyin:"Tāmen zài chāoshì.",ko:"그녀들은 마트에 있습니다."},{zh:"她们在医院。",pinyin:"Tāmen zài yīyuàn.",ko:"그녀들은 병원에 있습니다."},{zh:"她们在学校。",pinyin:"Tāmen zài xuéxiào.",ko:"그녀들은 학교에 있습니다."},{zh:"她们在公园。",pinyin:"Tāmen zài gōngyuán.",ko:"그녀들은 공원에 있습니다."}] },
-  { id:"d11", level:1, image:DIALOGUE_IMAGES[2], imageCaption:"10회 대화 장면(로컬 사진)", prompt:"무게 표현을 고르세요.", question:"狗有多重？", pinyin:"Gǒu yǒu duō zhòng?", ko:"개는 몸무게가 얼마나 나가나요?", answerZh:"狗有六公斤。", answerPinyin:"Gǒu yǒu liù gōngjīn.", answerKo:"개는 6킬로그램입니다.", options:[{zh:"狗有六公斤。",pinyin:"Gǒu yǒu liù gōngjīn.",ko:"개는 6킬로그램입니다."},{zh:"狗有六米。",pinyin:"Gǒu yǒu liù mǐ.",ko:"개는 6미터입니다."},{zh:"狗有六块钱。",pinyin:"Gǒu yǒu liù kuài qián.",ko:"개는 6위안입니다."},{zh:"狗有十六公斤。",pinyin:"Gǒu yǒu shíliù gōngjīn.",ko:"개는 16킬로그램입니다."}] },
-  { id:"d12", level:1, image:"images/illustrations/actions.svg", imageCaption:"활동 그림(학습용)", prompt:"행동을 보고 답을 고르세요.", question:"他在游泳吗？", pinyin:"Tā zài yóuyǒng ma?", ko:"그는 수영을 하고 있나요?", answerZh:"不是，他在打篮球。", answerPinyin:"Bú shì, tā zài dǎ lánqiú.", answerKo:"아닙니다, 그는 농구를 하고 있습니다.", options:[{zh:"不是，他在打篮球。",pinyin:"Bú shì, tā zài dǎ lánqiú.",ko:"아닙니다, 그는 농구를 하고 있습니다."},{zh:"是的，他在游泳。",pinyin:"Shì de, tā zài yóuyǒng.",ko:"네, 그는 수영하고 있습니다."},{zh:"不是，他在睡觉。",pinyin:"Bú shì, tā zài shuìjiào.",ko:"아닙니다, 그는 자고 있습니다."},{zh:"不是，他在看书。",pinyin:"Bú shì, tā zài kàn shū.",ko:"아닙니다, 그는 책을 읽고 있습니다."}] },
-  { id:"d13", level:1, image:DIALOGUE_IMAGES[14], imageCaption:"위치/사물 장면(로컬 사진)", prompt:"물건 위치를 고르세요.", question:"书的左边是什么？", pinyin:"Shū de zuǒbiān shì shénme?", ko:"책 왼쪽에 무엇이 있나요?", answerZh:"书的左边是照相机。", answerPinyin:"Shū de zuǒbiān shì zhàoxiàngjī.", answerKo:"책 왼쪽에는 카메라가 있습니다.", options:[{zh:"书的左边是照相机。",pinyin:"Shū de zuǒbiān shì zhàoxiàngjī.",ko:"책 왼쪽에는 카메라가 있습니다."},{zh:"书的左边是手机。",pinyin:"Shū de zuǒbiān shì shǒujī.",ko:"책 왼쪽에는 휴대폰이 있습니다."},{zh:"书的左边是报纸。",pinyin:"Shū de zuǒbiān shì bàozhǐ.",ko:"책 왼쪽에는 신문이 있습니다."},{zh:"书的左边是杯子。",pinyin:"Shū de zuǒbiān shì bēizi.",ko:"책 왼쪽에는 컵이 있습니다."}] },
-  { id:"d14", level:1, image:"images/illustrations/desk-objects.svg", imageCaption:"책상 위 사물 그림(학습용)", prompt:"위치를 묻는 질문에 답하세요.", question:"手机在哪儿？", pinyin:"Shǒujī zài nǎr?", ko:"휴대폰은 어디에 있나요?", answerZh:"手机在书和铅笔中间。", answerPinyin:"Shǒujī zài shū hé qiānbǐ zhōngjiān.", answerKo:"휴대폰은 책과 연필 사이에 있습니다.", options:[{zh:"手机在书和铅笔中间。",pinyin:"Shǒujī zài shū hé qiānbǐ zhōngjiān.",ko:"휴대폰은 책과 연필 사이에 있습니다."},{zh:"手机在椅子下面。",pinyin:"Shǒujī zài yǐzi xiàmiàn.",ko:"휴대폰은 의자 아래에 있습니다."},{zh:"手机在门外面。",pinyin:"Shǒujī zài mén wàimiàn.",ko:"휴대폰은 문 밖에 있습니다."},{zh:"手机在书包里。",pinyin:"Shǒujī zài shūbāo lǐ.",ko:"휴대폰은 가방 안에 있습니다."}] },
+  { id:"d4", level:1, prompt:"위치 질문에 답해 보세요.", question:"小狗在哪儿？", pinyin:"Xiǎogǒu zài nǎr?", ko:"강아지는 어디에 있나요?", answerZh:"小狗在门前面。", answerPinyin:"Xiǎogǒu zài mén qiánmiàn.", answerKo:"강아지는 문 앞에 있습니다.", options:[{zh:"小狗在门前面。",pinyin:"Xiǎogǒu zài mén qiánmiàn.",ko:"강아지는 문 앞에 있습니다."},{zh:"小狗在桌子下面。",pinyin:"Xiǎogǒu zài zhuōzi xiàmiàn.",ko:"강아지는 책상 아래에 있습니다."},{zh:"小狗在椅子上面。",pinyin:"Xiǎogǒu zài yǐzi shàngmiàn.",ko:"강아지는 의자 위에 있습니다."},{zh:"小狗在商店里。",pinyin:"Xiǎogǒu zài shāngdiàn lǐ.",ko:"강아지는 가게 안에 있습니다."}] },
+  { id:"d5", level:1, prompt:"선물/행동 표현을 고르세요.", question:"男人送给女孩子什么？", pinyin:"Nánrén sòng gěi nǚ háizi shénme?", ko:"남자가 여자아이에게 무엇을 선물하나요?", answerZh:"男人送给女孩子一顶帽子。", answerPinyin:"Nánrén sòng gěi nǚ háizi yì dǐng màozi.", answerKo:"남자가 여자아이에게 모자 하나를 선물합니다.", options:[{zh:"男人送给女孩子一顶帽子。",pinyin:"Nánrén sòng gěi nǚ háizi yì dǐng màozi.",ko:"남자가 여자아이에게 모자 하나를 선물합니다."},{zh:"男人送给女孩子一本书。",pinyin:"Nánrén sòng gěi nǚ háizi yì běn shū.",ko:"남자가 여자아이에게 책 한 권을 선물합니다."},{zh:"男人送给女孩子一部手机。",pinyin:"Nánrén sòng gěi nǚ háizi yí bù shǒujī.",ko:"남자가 여자아이에게 휴대폰 한 대를 선물합니다."},{zh:"男人送给女孩子一束花。",pinyin:"Nánrén sòng gěi nǚ háizi yí shù huā.",ko:"남자가 여자아이에게 꽃다발을 선물합니다."}] },
+  { id:"d6", level:1, prompt:"가격을 고르세요.", question:"大杯的咖啡多少钱？", pinyin:"Dà bēi de kāfēi duōshao qián?", ko:"큰 컵 커피는 얼마인가요?", answerZh:"大杯的咖啡三十二块钱。", answerPinyin:"Dà bēi de kāfēi sānshí'èr kuài qián.", answerKo:"큰 컵 커피는 32위안입니다.", options:[{zh:"大杯的咖啡三十二块钱。",pinyin:"Dà bēi de kāfēi sānshí'èr kuài qián.",ko:"큰 컵 커피는 32위안입니다."},{zh:"大杯的咖啡二十三块钱。",pinyin:"Dà bēi de kāfēi èrshísān kuài qián.",ko:"큰 컵 커피는 23위안입니다."},{zh:"大杯的咖啡三十二块钱两杯。",pinyin:"Dà bēi de kāfēi sānshí'èr kuài qián liǎng bēi.",ko:"큰 컵 커피 두 잔이 32위안입니다."},{zh:"大杯的咖啡三十块钱。",pinyin:"Dà bēi de kāfēi sānshí kuài qián.",ko:"큰 컵 커피는 30위안입니다."}] },
+  { id:"d7", level:1, prompt:"상황을 보고 맞는 답을 고르세요.", question:"女的在做菜吗？", pinyin:"Nǚ de zài zuò cài ma?", ko:"여자는 요리를 하고 있나요?", answerZh:"不是，女的在看报纸。", answerPinyin:"Bú shì, nǚ de zài kàn bàozhǐ.", answerKo:"아닙니다, 여자는 신문을 보고 있습니다.", options:[{zh:"不是，女的在看报纸。",pinyin:"Bú shì, nǚ de zài kàn bàozhǐ.",ko:"아닙니다, 여자는 신문을 보고 있습니다."},{zh:"是的，女的在做菜。",pinyin:"Shì de, nǚ de zài zuò cài.",ko:"네, 여자는 요리하고 있어요."},{zh:"不是，女的在洗手。",pinyin:"Bú shì, nǚ de zài xǐshǒu.",ko:"아닙니다, 여자는 손을 씻고 있어요."},{zh:"不是，女的在打电话。",pinyin:"Bú shì, nǚ de zài dǎ diànhuà.",ko:"아닙니다, 여자는 전화하고 있어요."}] },
+  { id:"d8", level:1, prompt:"위치 표현을 고르세요.", question:"眼镜的旁边有什么？", pinyin:"Yǎnjìng de pángbiān yǒu shénme?", ko:"안경 옆에 무엇이 있나요?", answerZh:"眼镜的旁边有报纸。", answerPinyin:"Yǎnjìng de pángbiān yǒu bàozhǐ.", answerKo:"안경 옆에 신문이 있습니다.", options:[{zh:"眼镜的旁边有报纸。",pinyin:"Yǎnjìng de pángbiān yǒu bàozhǐ.",ko:"안경 옆에 신문이 있습니다."},{zh:"眼镜的旁边有手机。",pinyin:"Yǎnjìng de pángbiān yǒu shǒujī.",ko:"안경 옆에 휴대폰이 있습니다."},{zh:"眼镜的旁边有椅子。",pinyin:"Yǎnjìng de pángbiān yǒu yǐzi.",ko:"안경 옆에 의자가 있습니다."},{zh:"眼镜的旁边有电脑。",pinyin:"Yǎnjìng de pángbiān yǒu diànnǎo.",ko:"안경 옆에 컴퓨터가 있습니다."}] },
+  { id:"d9", level:1, prompt:"어느 것이 더 비싼지 고르세요.", question:"哪种东西比较贵？", pinyin:"Nǎ zhǒng dōngxi bǐjiào guì?", ko:"어느 물건이 비교적 비싼가요?", answerZh:"照相机比较贵。", answerPinyin:"Zhàoxiàngjī bǐjiào guì.", answerKo:"카메라가 비교적 비쌉니다.", options:[{zh:"照相机比较贵。",pinyin:"Zhàoxiàngjī bǐjiào guì.",ko:"카메라가 비교적 비쌉니다."},{zh:"水比较贵。",pinyin:"Shuǐ bǐjiào guì.",ko:"물이 비교적 비쌉니다."},{zh:"铅笔比较贵。",pinyin:"Qiānbǐ bǐjiào guì.",ko:"연필이 비교적 비쌉니다."},{zh:"报纸比较贵。",pinyin:"Bàozhǐ bǐjiào guì.",ko:"신문이 비교적 비쌉니다."}] },
+  { id:"d10", level:1, prompt:"장소를 고르세요.", question:"她们在哪儿？", pinyin:"Tāmen zài nǎr?", ko:"그녀들은 어디에 있나요?", answerZh:"她们在超市。", answerPinyin:"Tāmen zài chāoshì.", answerKo:"그녀들은 마트에 있습니다.", options:[{zh:"她们在超市。",pinyin:"Tāmen zài chāoshì.",ko:"그녀들은 마트에 있습니다."},{zh:"她们在医院。",pinyin:"Tāmen zài yīyuàn.",ko:"그녀들은 병원에 있습니다."},{zh:"她们在学校。",pinyin:"Tāmen zài xuéxiào.",ko:"그녀들은 학교에 있습니다."},{zh:"她们在公园。",pinyin:"Tāmen zài gōngyuán.",ko:"그녀들은 공원에 있습니다."}] },
+  { id:"d11", level:1, prompt:"무게 표현을 고르세요.", question:"狗有多重？", pinyin:"Gǒu yǒu duō zhòng?", ko:"개는 몸무게가 얼마나 나가나요?", answerZh:"狗有六公斤。", answerPinyin:"Gǒu yǒu liù gōngjīn.", answerKo:"개는 6킬로그램입니다.", options:[{zh:"狗有六公斤。",pinyin:"Gǒu yǒu liù gōngjīn.",ko:"개는 6킬로그램입니다."},{zh:"狗有六米。",pinyin:"Gǒu yǒu liù mǐ.",ko:"개는 6미터입니다."},{zh:"狗有六块钱。",pinyin:"Gǒu yǒu liù kuài qián.",ko:"개는 6위안입니다."},{zh:"狗有十六公斤。",pinyin:"Gǒu yǒu shíliù gōngjīn.",ko:"개는 16킬로그램입니다."}] },
+  { id:"d12", level:1, prompt:"행동을 보고 답을 고르세요.", question:"他在游泳吗？", pinyin:"Tā zài yóuyǒng ma?", ko:"그는 수영을 하고 있나요?", answerZh:"不是，他在打篮球。", answerPinyin:"Bú shì, tā zài dǎ lánqiú.", answerKo:"아닙니다, 그는 농구를 하고 있습니다.", options:[{zh:"不是，他在打篮球。",pinyin:"Bú shì, tā zài dǎ lánqiú.",ko:"아닙니다, 그는 농구를 하고 있습니다."},{zh:"是的，他在游泳。",pinyin:"Shì de, tā zài yóuyǒng.",ko:"네, 그는 수영하고 있습니다."},{zh:"不是，他在睡觉。",pinyin:"Bú shì, tā zài shuìjiào.",ko:"아닙니다, 그는 자고 있습니다."},{zh:"不是，他在看书。",pinyin:"Bú shì, tā zài kàn shū.",ko:"아닙니다, 그는 책을 읽고 있습니다."}] },
+  { id:"d13", level:1, prompt:"물건 위치를 고르세요.", question:"书的左边是什么？", pinyin:"Shū de zuǒbiān shì shénme?", ko:"책 왼쪽에 무엇이 있나요?", answerZh:"书的左边是照相机。", answerPinyin:"Shū de zuǒbiān shì zhàoxiàngjī.", answerKo:"책 왼쪽에는 카메라가 있습니다.", options:[{zh:"书的左边是照相机。",pinyin:"Shū de zuǒbiān shì zhàoxiàngjī.",ko:"책 왼쪽에는 카메라가 있습니다."},{zh:"书的左边是手机。",pinyin:"Shū de zuǒbiān shì shǒujī.",ko:"책 왼쪽에는 휴대폰이 있습니다."},{zh:"书的左边是报纸。",pinyin:"Shū de zuǒbiān shì bàozhǐ.",ko:"책 왼쪽에는 신문이 있습니다."},{zh:"书的左边是杯子。",pinyin:"Shū de zuǒbiān shì bēizi.",ko:"책 왼쪽에는 컵이 있습니다."}] },
+  { id:"d14", level:1, prompt:"위치를 묻는 질문에 답하세요.", question:"手机在哪儿？", pinyin:"Shǒujī zài nǎr?", ko:"휴대폰은 어디에 있나요?", answerZh:"手机在书和铅笔中间。", answerPinyin:"Shǒujī zài shū hé qiānbǐ zhōngjiān.", answerKo:"휴대폰은 책과 연필 사이에 있습니다.", options:[{zh:"手机在书和铅笔中间。",pinyin:"Shǒujī zài shū hé qiānbǐ zhōngjiān.",ko:"휴대폰은 책과 연필 사이에 있습니다."},{zh:"手机在椅子下面。",pinyin:"Shǒujī zài yǐzi xiàmiàn.",ko:"휴대폰은 의자 아래에 있습니다."},{zh:"手机在门外面。",pinyin:"Shǒujī zài mén wàimiàn.",ko:"휴대폰은 문 밖에 있습니다."},{zh:"手机在书包里。",pinyin:"Shǒujī zài shūbāo lǐ.",ko:"휴대폰은 가방 안에 있습니다."}] },
 
-  { id:"d15", level:2, image:DIALOGUE_IMAGES[17], imageCaption:"시간/거리 표현(로컬 사진)", prompt:"시간 표현을 고르세요.", question:"现在几点？", pinyin:"Xiànzài jǐ diǎn?", ko:"지금 몇 시인가요?", answerZh:"现在三点四十五分。", answerPinyin:"Xiànzài sān diǎn sìshíwǔ fēn.", answerKo:"지금 3시 45분입니다.", options:[{zh:"现在三点四十五分。",pinyin:"Xiànzài sān diǎn sìshíwǔ fēn.",ko:"지금 3시 45분입니다."},{zh:"现在四点三十五分。",pinyin:"Xiànzài sì diǎn sānshíwǔ fēn.",ko:"지금 4시 35분입니다."},{zh:"现在三点十五分。",pinyin:"Xiànzài sān diǎn shíwǔ fēn.",ko:"지금 3시 15분입니다."},{zh:"现在两点四十五分。",pinyin:"Xiànzài liǎng diǎn sìshíwǔ fēn.",ko:"지금 2시 45분입니다."}] },
-  { id:"d16", level:2, image:"images/illustrations/time-schedule.svg", imageCaption:"시간표 그림(학습용)", prompt:"출근 시간을 고르세요.", question:"他几点上班？", pinyin:"Tā jǐ diǎn shàngbān?", ko:"그는 몇 시에 출근하나요?", answerZh:"他七点五十分上班。", answerPinyin:"Tā qī diǎn wǔshí fēn shàngbān.", answerKo:"그는 7시 50분에 출근합니다.", options:[{zh:"他七点五十分上班。",pinyin:"Tā qī diǎn wǔshí fēn shàngbān.",ko:"그는 7시 50분에 출근합니다."},{zh:"他七点十五分上班。",pinyin:"Tā qī diǎn shíwǔ fēn shàngbān.",ko:"그는 7시 15분에 출근합니다."},{zh:"他八点五十分上班。",pinyin:"Tā bā diǎn wǔshí fēn shàngbān.",ko:"그는 8시 50분에 출근합니다."},{zh:"他六点五十分上班。",pinyin:"Tā liù diǎn wǔshí fēn shàngbān.",ko:"그는 6시 50분에 출근합니다."}] },
-  { id:"d17", level:2, image:DIALOGUE_IMAGES[18], imageCaption:"숫자/거리 표현(로컬 사진)", prompt:"거리/시간 표현을 고르세요.", question:"从书店到医院有多远？", pinyin:"Cóng shūdiàn dào yīyuàn yǒu duō yuǎn?", ko:"서점에서 병원까지 얼마나 먼가요?", answerZh:"从书店到医院有五米。", answerPinyin:"Cóng shūdiàn dào yīyuàn yǒu wǔ mǐ.", answerKo:"서점에서 병원까지 5미터입니다.", options:[{zh:"从书店到医院有五米。",pinyin:"Cóng shūdiàn dào yīyuàn yǒu wǔ mǐ.",ko:"서점에서 병원까지 5미터입니다."},{zh:"从书店到医院有五分钟。",pinyin:"Cóng shūdiàn dào yīyuàn yǒu wǔ fēnzhōng.",ko:"서점에서 병원까지 5분입니다."},{zh:"从书店到医院有五公斤。",pinyin:"Cóng shūdiàn dào yīyuàn yǒu wǔ gōngjīn.",ko:"서점에서 병원까지 5킬로그램입니다."},{zh:"从书店到医院有五块钱。",pinyin:"Cóng shūdiàn dào yīyuàn yǒu wǔ kuài qián.",ko:"서점에서 병원까지 5위안입니다."}] },
-  { id:"d18", level:2, image:DIALOGUE_IMAGES[19], imageCaption:"나이/키/가격(로컬 사진)", prompt:"나이 표현을 고르세요.", question:"他多大？", pinyin:"Tā duō dà?", ko:"그는 나이가 어떻게 되나요?", answerZh:"他三十八岁。", answerPinyin:"Tā sānshíbā suì.", answerKo:"그는 38세입니다.", options:[{zh:"他三十八岁。",pinyin:"Tā sānshíbā suì.",ko:"그는 38세입니다."},{zh:"他三十八块。",pinyin:"Tā sānshíbā kuài.",ko:"그는 38위안입니다."},{zh:"他三十八米。",pinyin:"Tā sānshíbā mǐ.",ko:"그는 38미터입니다."},{zh:"他八十三岁。",pinyin:"Tā bāshísān suì.",ko:"그는 83세입니다."}] },
-  { id:"d19", level:2, image:DIALOGUE_IMAGES[20], imageCaption:"키/나이/가격(로컬 사진)", prompt:"키 표현을 고르세요.", question:"他有多高？", pinyin:"Tā yǒu duō gāo?", ko:"그는 키가 얼마나 되나요?", answerZh:"他有一米五八。", answerPinyin:"Tā yǒu yì mǐ wǔ bā.", answerKo:"그는 1미터 58센티미터입니다.", options:[{zh:"他有一米五八。",pinyin:"Tā yǒu yì mǐ wǔ bā.",ko:"그는 1미터 58센티미터입니다."},{zh:"他有一米八五。",pinyin:"Tā yǒu yì mǐ bā wǔ.",ko:"그는 1미터 85센티미터입니다."},{zh:"他有一斤五八。",pinyin:"Tā yǒu yì jīn wǔ bā.",ko:"그는 1근 58입니다(틀린 표현)."},{zh:"他有一百五十八岁。",pinyin:"Tā yǒu yì bǎi wǔshíbā suì.",ko:"그는 158세입니다."}] },
-  { id:"d20", level:2, image:"images/illustrations/shop-prices.svg", imageCaption:"가격표 그림(학습용)", prompt:"가격을 정확히 고르세요.", question:"西瓜多少钱一斤？", pinyin:"Xīguā duōshao qián yì jīn?", ko:"수박은 한 근에 얼마인가요?", answerZh:"西瓜五块钱一斤。", answerPinyin:"Xīguā wǔ kuài qián yì jīn.", answerKo:"수박은 한 근에 5위안입니다.", options:[{zh:"西瓜五块钱一斤。",pinyin:"Xīguā wǔ kuài qián yì jīn.",ko:"수박은 한 근에 5위안입니다."},{zh:"西瓜三块钱一斤。",pinyin:"Xīguā sān kuài qián yì jīn.",ko:"수박은 한 근에 3위안입니다."},{zh:"西瓜十块钱一斤。",pinyin:"Xīguā shí kuài qián yì jīn.",ko:"수박은 한 근에 10위안입니다."},{zh:"西瓜五块钱两斤。",pinyin:"Xīguā wǔ kuài qián liǎng jīn.",ko:"수박은 두 근에 5위안입니다."}] },
-  { id:"d21", level:2, image:"images/illustrations/weather-mood.svg", imageCaption:"날씨/기분 그림(학습용)", prompt:"날씨 표현을 고르세요.", question:"今天天气怎么样？", pinyin:"Jīntiān tiānqì zěnmeyàng?", ko:"오늘 날씨는 어때요?", answerZh:"外边正在下雨。", answerPinyin:"Wàibiān zhèngzài xià yǔ.", answerKo:"밖에 비가 오고 있습니다.", options:[{zh:"外边正在下雨。",pinyin:"Wàibiān zhèngzài xià yǔ.",ko:"밖에 비가 오고 있습니다."},{zh:"外边是晴天。",pinyin:"Wàibiān shì qíngtiān.",ko:"밖은 맑은 날입니다."},{zh:"外边正在刮风。",pinyin:"Wàibiān zhèngzài guā fēng.",ko:"밖에 바람이 불고 있습니다."},{zh:"外边正在下雪。",pinyin:"Wàibiān zhèngzài xià xuě.",ko:"밖에 눈이 오고 있습니다."}] },
-  { id:"d22", level:2, image:DIALOGUE_IMAGES[10], imageCaption:"감정/상태 장면(로컬 사진)", prompt:"기분/상태 표현을 고르세요.", question:"孩子看起来怎么样？", pinyin:"Háizi kàn qǐlái zěnmeyàng?", ko:"아이는 어떻게 보이나요?", answerZh:"孩子看起来很高兴。", answerPinyin:"Háizi kàn qǐlái hěn gāoxìng.", answerKo:"아이는 매우 기뻐 보입니다.", options:[{zh:"孩子看起来很高兴。",pinyin:"Háizi kàn qǐlái hěn gāoxìng.",ko:"아이는 매우 기뻐 보입니다."},{zh:"孩子看起来很累。",pinyin:"Háizi kàn qǐlái hěn lèi.",ko:"아이는 매우 피곤해 보입니다."},{zh:"孩子看起来很生气。",pinyin:"Háizi kàn qǐlái hěn shēngqì.",ko:"아이는 매우 화나 보입니다."},{zh:"孩子看起来不舒服。",pinyin:"Háizi kàn qǐlái bù shūfu.",ko:"아이는 몸이 안 좋아 보입니다."}] },
-  { id:"d23", level:2, image:DIALOGUE_IMAGES[13], imageCaption:"비교 장면(로컬 사진)", prompt:"길이 비교를 고르세요.", question:"哪种东西更长？", pinyin:"Nǎ zhǒng dōngxi gèng cháng?", ko:"어느 것이 더 기나요?", answerZh:"铅笔更长。", answerPinyin:"Qiānbǐ gèng cháng.", answerKo:"연필이 더 깁니다.", options:[{zh:"铅笔更长。",pinyin:"Qiānbǐ gèng cháng.",ko:"연필이 더 깁니다."},{zh:"圆珠笔更长。",pinyin:"Yuánzhūbǐ gèng cháng.",ko:"볼펜이 더 깁니다."},{zh:"两支一样长。",pinyin:"Liǎng zhī yíyàng cháng.",ko:"두 개가 똑같이 깁니다."},{zh:"铅笔更短。",pinyin:"Qiānbǐ gèng duǎn.",ko:"연필이 더 짧습니다."}] },
-  { id:"d24", level:2, image:DIALOGUE_IMAGES[13], imageCaption:"비교 장면(로컬 사진)", prompt:"속도 비교를 고르세요.", question:"谁更快？", pinyin:"Shéi gèng kuài?", ko:"누가 더 빠르나요?", answerZh:"男人更快。", answerPinyin:"Nánrén gèng kuài.", answerKo:"남자가 더 빠릅니다.", options:[{zh:"男人更快。",pinyin:"Nánrén gèng kuài.",ko:"남자가 더 빠릅니다."},{zh:"女人更快。",pinyin:"Nǚrén gèng kuài.",ko:"여자가 더 빠릅니다."},{zh:"他们一样快。",pinyin:"Tāmen yíyàng kuài.",ko:"그들은 똑같이 빠릅니다."},{zh:"男人更慢。",pinyin:"Nánrén gèng màn.",ko:"남자가 더 느립니다."}] },
+  { id:"d15", level:2, prompt:"시간 표현을 고르세요.", question:"现在几点？", pinyin:"Xiànzài jǐ diǎn?", ko:"지금 몇 시인가요?", answerZh:"现在三点四十五分。", answerPinyin:"Xiànzài sān diǎn sìshíwǔ fēn.", answerKo:"지금 3시 45분입니다.", options:[{zh:"现在三点四十五分。",pinyin:"Xiànzài sān diǎn sìshíwǔ fēn.",ko:"지금 3시 45분입니다."},{zh:"现在四点三十五分。",pinyin:"Xiànzài sì diǎn sānshíwǔ fēn.",ko:"지금 4시 35분입니다."},{zh:"现在三点十五分。",pinyin:"Xiànzài sān diǎn shíwǔ fēn.",ko:"지금 3시 15분입니다."},{zh:"现在两点四十五分。",pinyin:"Xiànzài liǎng diǎn sìshíwǔ fēn.",ko:"지금 2시 45분입니다."}] },
+  { id:"d16", level:2, image:"https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=900&q=80&auto=format&fit=crop", imageCaption:"참고 이미지(시간/일정)", prompt:"출근 시간을 고르세요.", question:"他几点上班？", pinyin:"Tā jǐ diǎn shàngbān?", ko:"그는 몇 시에 출근하나요?", answerZh:"他七点五十分上班。", answerPinyin:"Tā qī diǎn wǔshí fēn shàngbān.", answerKo:"그는 7시 50분에 출근합니다.", options:[{zh:"他七点五十分上班。",pinyin:"Tā qī diǎn wǔshí fēn shàngbān.",ko:"그는 7시 50분에 출근합니다."},{zh:"他七点十五分上班。",pinyin:"Tā qī diǎn shíwǔ fēn shàngbān.",ko:"그는 7시 15분에 출근합니다."},{zh:"他八点五十分上班。",pinyin:"Tā bā diǎn wǔshí fēn shàngbān.",ko:"그는 8시 50분에 출근합니다."},{zh:"他六点五十分上班。",pinyin:"Tā liù diǎn wǔshí fēn shàngbān.",ko:"그는 6시 50분에 출근합니다."}] },
+  { id:"d17", level:2, prompt:"거리/시간 표현을 고르세요.", question:"从书店到医院有多远？", pinyin:"Cóng shūdiàn dào yīyuàn yǒu duō yuǎn?", ko:"서점에서 병원까지 얼마나 먼가요?", answerZh:"从书店到医院有五米。", answerPinyin:"Cóng shūdiàn dào yīyuàn yǒu wǔ mǐ.", answerKo:"서점에서 병원까지 5미터입니다.", options:[{zh:"从书店到医院有五米。",pinyin:"Cóng shūdiàn dào yīyuàn yǒu wǔ mǐ.",ko:"서점에서 병원까지 5미터입니다."},{zh:"从书店到医院有五分钟。",pinyin:"Cóng shūdiàn dào yīyuàn yǒu wǔ fēnzhōng.",ko:"서점에서 병원까지 5분입니다."},{zh:"从书店到医院有五公斤。",pinyin:"Cóng shūdiàn dào yīyuàn yǒu wǔ gōngjīn.",ko:"서점에서 병원까지 5킬로그램입니다."},{zh:"从书店到医院有五块钱。",pinyin:"Cóng shūdiàn dào yīyuàn yǒu wǔ kuài qián.",ko:"서점에서 병원까지 5위안입니다."}] },
+  { id:"d18", level:2, prompt:"나이 표현을 고르세요.", question:"他多大？", pinyin:"Tā duō dà?", ko:"그는 나이가 어떻게 되나요?", answerZh:"他三十八岁。", answerPinyin:"Tā sānshíbā suì.", answerKo:"그는 38세입니다.", options:[{zh:"他三十八岁。",pinyin:"Tā sānshíbā suì.",ko:"그는 38세입니다."},{zh:"他三十八块。",pinyin:"Tā sānshíbā kuài.",ko:"그는 38위안입니다."},{zh:"他三十八米。",pinyin:"Tā sānshíbā mǐ.",ko:"그는 38미터입니다."},{zh:"他八十三岁。",pinyin:"Tā bāshísān suì.",ko:"그는 83세입니다."}] },
+  { id:"d19", level:2, prompt:"키 표현을 고르세요.", question:"他有多高？", pinyin:"Tā yǒu duō gāo?", ko:"그는 키가 얼마나 되나요?", answerZh:"他有一米五八。", answerPinyin:"Tā yǒu yì mǐ wǔ bā.", answerKo:"그는 1미터 58센티미터입니다.", options:[{zh:"他有一米五八。",pinyin:"Tā yǒu yì mǐ wǔ bā.",ko:"그는 1미터 58센티미터입니다."},{zh:"他有一米八五。",pinyin:"Tā yǒu yì mǐ bā wǔ.",ko:"그는 1미터 85센티미터입니다."},{zh:"他有一斤五八。",pinyin:"Tā yǒu yì jīn wǔ bā.",ko:"그는 1근 58입니다(틀린 표현)."},{zh:"他有一百五十八岁。",pinyin:"Tā yǒu yì bǎi wǔshíbā suì.",ko:"그는 158세입니다."}] },
+  { id:"d20", level:2, image:"https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&q=80&auto=format&fit=crop", imageCaption:"참고 이미지(시장/가격)", prompt:"가격을 정확히 고르세요.", question:"西瓜多少钱一斤？", pinyin:"Xīguā duōshao qián yì jīn?", ko:"수박은 한 근에 얼마인가요?", answerZh:"西瓜五块钱一斤。", answerPinyin:"Xīguā wǔ kuài qián yì jīn.", answerKo:"수박은 한 근에 5위안입니다.", options:[{zh:"西瓜五块钱一斤。",pinyin:"Xīguā wǔ kuài qián yì jīn.",ko:"수박은 한 근에 5위안입니다."},{zh:"西瓜三块钱一斤。",pinyin:"Xīguā sān kuài qián yì jīn.",ko:"수박은 한 근에 3위안입니다."},{zh:"西瓜十块钱一斤。",pinyin:"Xīguā shí kuài qián yì jīn.",ko:"수박은 한 근에 10위안입니다."},{zh:"西瓜五块钱两斤。",pinyin:"Xīguā wǔ kuài qián liǎng jīn.",ko:"수박은 두 근에 5위안입니다."}] },
+  { id:"d21", level:2, image:"https://images.unsplash.com/photo-1501973801540-537f08ccae7b?w=900&q=80&auto=format&fit=crop", imageCaption:"참고 이미지(날씨)", prompt:"날씨 표현을 고르세요.", question:"今天天气怎么样？", pinyin:"Jīntiān tiānqì zěnmeyàng?", ko:"오늘 날씨는 어때요?", answerZh:"外边正在下雨。", answerPinyin:"Wàibiān zhèngzài xià yǔ.", answerKo:"밖에 비가 오고 있습니다.", options:[{zh:"外边正在下雨。",pinyin:"Wàibiān zhèngzài xià yǔ.",ko:"밖에 비가 오고 있습니다."},{zh:"外边是晴天。",pinyin:"Wàibiān shì qíngtiān.",ko:"밖은 맑은 날입니다."},{zh:"外边正在刮风。",pinyin:"Wàibiān zhèngzài guā fēng.",ko:"밖에 바람이 불고 있습니다."},{zh:"外边正在下雪。",pinyin:"Wàibiān zhèngzài xià xuě.",ko:"밖에 눈이 오고 있습니다."}] },
+  { id:"d22", level:2, prompt:"기분/상태 표현을 고르세요.", question:"孩子看起来怎么样？", pinyin:"Háizi kàn qǐlái zěnmeyàng?", ko:"아이는 어떻게 보이나요?", answerZh:"孩子看起来很高兴。", answerPinyin:"Háizi kàn qǐlái hěn gāoxìng.", answerKo:"아이는 매우 기뻐 보입니다.", options:[{zh:"孩子看起来很高兴。",pinyin:"Háizi kàn qǐlái hěn gāoxìng.",ko:"아이는 매우 기뻐 보입니다."},{zh:"孩子看起来很累。",pinyin:"Háizi kàn qǐlái hěn lèi.",ko:"아이는 매우 피곤해 보입니다."},{zh:"孩子看起来很生气。",pinyin:"Háizi kàn qǐlái hěn shēngqì.",ko:"아이는 매우 화나 보입니다."},{zh:"孩子看起来不舒服。",pinyin:"Háizi kàn qǐlái bù shūfu.",ko:"아이는 몸이 안 좋아 보입니다."}] },
+  { id:"d23", level:2, prompt:"길이 비교를 고르세요.", question:"哪种东西更长？", pinyin:"Nǎ zhǒng dōngxi gèng cháng?", ko:"어느 것이 더 기나요?", answerZh:"铅笔更长。", answerPinyin:"Qiānbǐ gèng cháng.", answerKo:"연필이 더 깁니다.", options:[{zh:"铅笔更长。",pinyin:"Qiānbǐ gèng cháng.",ko:"연필이 더 깁니다."},{zh:"圆珠笔更长。",pinyin:"Yuánzhūbǐ gèng cháng.",ko:"볼펜이 더 깁니다."},{zh:"两支一样长。",pinyin:"Liǎng zhī yíyàng cháng.",ko:"두 개가 똑같이 깁니다."},{zh:"铅笔更短。",pinyin:"Qiānbǐ gèng duǎn.",ko:"연필이 더 짧습니다."}] },
+  { id:"d24", level:2, prompt:"속도 비교를 고르세요.", question:"谁更快？", pinyin:"Shéi gèng kuài?", ko:"누가 더 빠르나요?", answerZh:"男人更快。", answerPinyin:"Nánrén gèng kuài.", answerKo:"남자가 더 빠릅니다.", options:[{zh:"男人更快。",pinyin:"Nánrén gèng kuài.",ko:"남자가 더 빠릅니다."},{zh:"女人更快。",pinyin:"Nǚrén gèng kuài.",ko:"여자가 더 빠릅니다."},{zh:"他们一样快。",pinyin:"Tāmen yíyàng kuài.",ko:"그들은 똑같이 빠릅니다."},{zh:"男人更慢。",pinyin:"Nánrén gèng màn.",ko:"남자가 더 느립니다."}] },
 
-  { id:"d25", level:3, image:DIALOGUE_IMAGES[25], imageCaption:"자기소개/일상 대화(로컬 사진)", prompt:"자연스러운 자기소개 답변을 고르세요.", question:"你叫什么名字？", pinyin:"Nǐ jiào shénme míngzi?", ko:"이름이 무엇인가요?", answerZh:"我叫李明。", answerPinyin:"Wǒ jiào Lǐ Míng.", answerKo:"제 이름은 리밍입니다.", options:[{zh:"我叫李明。",pinyin:"Wǒ jiào Lǐ Míng.",ko:"제 이름은 리밍입니다."},{zh:"我喜欢李明。",pinyin:"Wǒ xǐhuan Lǐ Míng.",ko:"저는 리밍을 좋아합니다."},{zh:"我是李明的朋友。",pinyin:"Wǒ shì Lǐ Míng de péngyou.",ko:"저는 리밍의 친구입니다."},{zh:"我去李明。",pinyin:"Wǒ qù Lǐ Míng.",ko:"저는 리밍에 갑니다."}] },
-  { id:"d26", level:3, image:DIALOGUE_IMAGES[25], imageCaption:"자기소개/일상 대화(로컬 사진)", prompt:"직장/근무지 질문에 답하세요.", question:"你在什么地方工作？", pinyin:"Nǐ zài shénme dìfang gōngzuò?", ko:"어디에서 일하시나요?", answerZh:"我在三星公司工作。", answerPinyin:"Wǒ zài Sānxīng gōngsī gōngzuò.", answerKo:"저는 삼성 회사에서 일합니다.", options:[{zh:"我在三星公司工作。",pinyin:"Wǒ zài Sānxīng gōngsī gōngzuò.",ko:"저는 삼성 회사에서 일합니다."},{zh:"我在三星公司学习。",pinyin:"Wǒ zài Sānxīng gōngsī xuéxí.",ko:"저는 삼성 회사에서 공부합니다."},{zh:"我去三星公司工作。",pinyin:"Wǒ qù Sānxīng gōngsī gōngzuò.",ko:"저는 삼성 회사에 일하러 갑니다."},{zh:"三星公司在我工作。",pinyin:"Sānxīng gōngsī zài wǒ gōngzuò.",ko:"(어순이 틀린 문장)"}] },
-  { id:"d27", level:3, image:DIALOGUE_IMAGES[26], imageCaption:"쇼핑/일상 상담(로컬 사진)", prompt:"권유에 자연스럽게 답하는 문장을 고르세요.", question:"这件大衣看起来很适合你。", pinyin:"Zhè jiàn dàyī kàn qǐlái hěn shìhé nǐ.", ko:"이 코트가 당신에게 잘 어울려 보여요.", answerZh:"真的吗？那我要试一试。", answerPinyin:"Zhēn de ma? Nà wǒ yào shì yí shì.", answerKo:"정말요? 그럼 한번 입어볼게요.", options:[{zh:"真的吗？那我要试一试。",pinyin:"Zhēn de ma? Nà wǒ yào shì yí shì.",ko:"정말요? 그럼 한번 입어볼게요."},{zh:"真的吗？那我要吃一吃。",pinyin:"Zhēn de ma? Nà wǒ yào chī yì chī.",ko:"정말요? 그럼 한번 먹어볼게요."},{zh:"不客气，我去试。",pinyin:"Bù kèqi, wǒ qù shì.",ko:"천만에요, 가서 입어볼게요."},{zh:"我不看衣服。",pinyin:"Wǒ bù kàn yīfu.",ko:"저는 옷을 안 봐요."}] },
-  { id:"d28", level:3, image:DIALOGUE_IMAGES[27], imageCaption:"일상 대화(로컬 사진)", prompt:"상황에 맞는 응답을 고르세요.", question:"最近感冒的人很多。你多小心点吧。", pinyin:"Zuìjìn gǎnmào de rén hěn duō. Nǐ duō xiǎoxīn diǎn ba.", ko:"요즘 감기 걸린 사람이 많아요. 조심하세요.", answerZh:"谢谢，你也多小心点吧。", answerPinyin:"Xièxie, nǐ yě duō xiǎoxīn diǎn ba.", answerKo:"고마워요, 당신도 조심하세요.", options:[{zh:"谢谢，你也多小心点吧。",pinyin:"Xièxie, nǐ yě duō xiǎoxīn diǎn ba.",ko:"고마워요, 당신도 조심하세요."},{zh:"谢谢，我不喜欢感冒。",pinyin:"Xièxie, wǒ bù xǐhuan gǎnmào.",ko:"고마워요, 저는 감기를 안 좋아해요."},{zh:"没关系，我去医院买衣服。",pinyin:"Méiguānxi, wǒ qù yīyuàn mǎi yīfu.",ko:"괜찮아요, 병원에 옷 사러 가요."},{zh:"再见，我已经小心。",pinyin:"Zàijiàn, wǒ yǐjīng xiǎoxīn.",ko:"안녕히 계세요, 저는 이미 조심해요."}] },
-  { id:"d29", level:3, image:DIALOGUE_IMAGES[31], imageCaption:"약속/취향 대화(로컬 사진)", prompt:"제안에 거절+이유를 자연스럽게 말한 문장을 고르세요.", question:"下课后跟我一起去美术馆，怎么样？", pinyin:"Xiàkè hòu gēn wǒ yìqǐ qù měishùguǎn, zěnmeyàng?", ko:"수업 끝나고 저랑 미술관 같이 가는 거 어때요?", answerZh:"不好意思，下课后我有别的重要的事儿。下次一起去吧。", answerPinyin:"Bù hǎoyìsi, xiàkè hòu wǒ yǒu bié de zhòngyào de shìr. Xià cì yìqǐ qù ba.", answerKo:"미안해요, 수업 끝나고 다른 중요한 일이 있어요. 다음에 같이 가요.", options:[{zh:"不好意思，下课后我有别的重要的事儿。下次一起去吧。",pinyin:"Bù hǎoyìsi, xiàkè hòu wǒ yǒu bié de zhòngyào de shìr. Xià cì yìqǐ qù ba.",ko:"미안해요, 수업 끝나고 다른 중요한 일이 있어요. 다음에 같이 가요."},{zh:"好啊，我昨天去了美术馆。",pinyin:"Hǎo a, wǒ zuótiān qù le měishùguǎn.",ko:"좋아요, 저는 어제 미술관에 갔어요."},{zh:"不好意思，我很喜欢美术馆。",pinyin:"Bù hǎoyìsi, wǒ hěn xǐhuan měishùguǎn.",ko:"미안해요, 저는 미술관을 아주 좋아해요."},{zh:"下课后我去美术馆工作。",pinyin:"Xiàkè hòu wǒ qù měishùguǎn gōngzuò.",ko:"수업 끝나고 저는 미술관에 일하러 가요."}] },
-  { id:"d30", level:3, image:DIALOGUE_IMAGES[32], imageCaption:"병원/도움 요청 대화(로컬 사진)", prompt:"길을 모를 때 자연스러운 답변을 고르세요.", question:"请问，离这儿最近的医院怎么走？", pinyin:"Qǐngwèn, lí zhèr zuì jìn de yīyuàn zěnme zǒu?", ko:"여기서 가장 가까운 병원은 어떻게 가나요?", answerZh:"不好意思，我也不太知道。你问问别的人吧。", answerPinyin:"Bù hǎoyìsi, wǒ yě bú tài zhīdào. Nǐ wènwen bié de rén ba.", answerKo:"죄송해요, 저도 잘 몰라요. 다른 사람에게 물어보세요.", options:[{zh:"不好意思，我也不太知道。你问问别的人吧。",pinyin:"Bù hǎoyìsi, wǒ yě bú tài zhīdào. Nǐ wènwen bié de rén ba.",ko:"죄송해요, 저도 잘 몰라요. 다른 사람에게 물어보세요."},{zh:"没关系，医院很便宜。",pinyin:"Méiguānxi, yīyuàn hěn piányi.",ko:"괜찮아요, 병원은 아주 저렴해요."},{zh:"我知道，我也去医院吃饭。",pinyin:"Wǒ zhīdào, wǒ yě qù yīyuàn chīfàn.",ko:"저도 알아요, 저도 병원에 밥 먹으러 가요."},{zh:"医院在我家里。",pinyin:"Yīyuàn zài wǒ jiā lǐ.",ko:"병원은 우리 집 안에 있어요."}] }
+  { id:"d25", level:3, prompt:"자연스러운 자기소개 답변을 고르세요.", question:"你叫什么名字？", pinyin:"Nǐ jiào shénme míngzi?", ko:"이름이 무엇인가요?", answerZh:"我叫李明。", answerPinyin:"Wǒ jiào Lǐ Míng.", answerKo:"제 이름은 리밍입니다.", options:[{zh:"我叫李明。",pinyin:"Wǒ jiào Lǐ Míng.",ko:"제 이름은 리밍입니다."},{zh:"我喜欢李明。",pinyin:"Wǒ xǐhuan Lǐ Míng.",ko:"저는 리밍을 좋아합니다."},{zh:"我是李明的朋友。",pinyin:"Wǒ shì Lǐ Míng de péngyou.",ko:"저는 리밍의 친구입니다."},{zh:"我去李明。",pinyin:"Wǒ qù Lǐ Míng.",ko:"저는 리밍에 갑니다."}] },
+  { id:"d26", level:3, prompt:"직장/근무지 질문에 답하세요.", question:"你在什么地方工作？", pinyin:"Nǐ zài shénme dìfang gōngzuò?", ko:"어디에서 일하시나요?", answerZh:"我在三星公司工作。", answerPinyin:"Wǒ zài Sānxīng gōngsī gōngzuò.", answerKo:"저는 삼성 회사에서 일합니다.", options:[{zh:"我在三星公司工作。",pinyin:"Wǒ zài Sānxīng gōngsī gōngzuò.",ko:"저는 삼성 회사에서 일합니다."},{zh:"我在三星公司学习。",pinyin:"Wǒ zài Sānxīng gōngsī xuéxí.",ko:"저는 삼성 회사에서 공부합니다."},{zh:"我去三星公司工作。",pinyin:"Wǒ qù Sānxīng gōngsī gōngzuò.",ko:"저는 삼성 회사에 일하러 갑니다."},{zh:"三星公司在我工作。",pinyin:"Sānxīng gōngsī zài wǒ gōngzuò.",ko:"(어순이 틀린 문장)"}] },
+  { id:"d27", level:3, prompt:"권유에 자연스럽게 답하는 문장을 고르세요.", question:"这件大衣看起来很适合你。", pinyin:"Zhè jiàn dàyī kàn qǐlái hěn shìhé nǐ.", ko:"이 코트가 당신에게 잘 어울려 보여요.", answerZh:"真的吗？那我要试一试。", answerPinyin:"Zhēn de ma? Nà wǒ yào shì yí shì.", answerKo:"정말요? 그럼 한번 입어볼게요.", options:[{zh:"真的吗？那我要试一试。",pinyin:"Zhēn de ma? Nà wǒ yào shì yí shì.",ko:"정말요? 그럼 한번 입어볼게요."},{zh:"真的吗？那我要吃一吃。",pinyin:"Zhēn de ma? Nà wǒ yào chī yì chī.",ko:"정말요? 그럼 한번 먹어볼게요."},{zh:"不客气，我去试。",pinyin:"Bù kèqi, wǒ qù shì.",ko:"천만에요, 가서 입어볼게요."},{zh:"我不看衣服。",pinyin:"Wǒ bù kàn yīfu.",ko:"저는 옷을 안 봐요."}] },
+  { id:"d28", level:3, prompt:"상황에 맞는 응답을 고르세요.", question:"最近感冒的人很多。你多小心点吧。", pinyin:"Zuìjìn gǎnmào de rén hěn duō. Nǐ duō xiǎoxīn diǎn ba.", ko:"요즘 감기 걸린 사람이 많아요. 조심하세요.", answerZh:"谢谢，你也多小心点吧。", answerPinyin:"Xièxie, nǐ yě duō xiǎoxīn diǎn ba.", answerKo:"고마워요, 당신도 조심하세요.", options:[{zh:"谢谢，你也多小心点吧。",pinyin:"Xièxie, nǐ yě duō xiǎoxīn diǎn ba.",ko:"고마워요, 당신도 조심하세요."},{zh:"谢谢，我不喜欢感冒。",pinyin:"Xièxie, wǒ bù xǐhuan gǎnmào.",ko:"고마워요, 저는 감기를 안 좋아해요."},{zh:"没关系，我去医院买衣服。",pinyin:"Méiguānxi, wǒ qù yīyuàn mǎi yīfu.",ko:"괜찮아요, 병원에 옷 사러 가요."},{zh:"再见，我已经小心。",pinyin:"Zàijiàn, wǒ yǐjīng xiǎoxīn.",ko:"안녕히 계세요, 저는 이미 조심해요."}] },
+  { id:"d29", level:3, prompt:"제안에 거절+이유를 자연스럽게 말한 문장을 고르세요.", question:"下课后跟我一起去美术馆，怎么样？", pinyin:"Xiàkè hòu gēn wǒ yìqǐ qù měishùguǎn, zěnmeyàng?", ko:"수업 끝나고 저랑 미술관 같이 가는 거 어때요?", answerZh:"不好意思，下课后我有别的重要的事儿。下次一起去吧。", answerPinyin:"Bù hǎoyìsi, xiàkè hòu wǒ yǒu bié de zhòngyào de shìr. Xià cì yìqǐ qù ba.", answerKo:"미안해요, 수업 끝나고 다른 중요한 일이 있어요. 다음에 같이 가요.", options:[{zh:"不好意思，下课后我有别的重要的事儿。下次一起去吧。",pinyin:"Bù hǎoyìsi, xiàkè hòu wǒ yǒu bié de zhòngyào de shìr. Xià cì yìqǐ qù ba.",ko:"미안해요, 수업 끝나고 다른 중요한 일이 있어요. 다음에 같이 가요."},{zh:"好啊，我昨天去了美术馆。",pinyin:"Hǎo a, wǒ zuótiān qù le měishùguǎn.",ko:"좋아요, 저는 어제 미술관에 갔어요."},{zh:"不好意思，我很喜欢美术馆。",pinyin:"Bù hǎoyìsi, wǒ hěn xǐhuan měishùguǎn.",ko:"미안해요, 저는 미술관을 아주 좋아해요."},{zh:"下课后我去美术馆工作。",pinyin:"Xiàkè hòu wǒ qù měishùguǎn gōngzuò.",ko:"수업 끝나고 저는 미술관에 일하러 가요."}] },
+  { id:"d30", level:3, prompt:"길을 모를 때 자연스러운 답변을 고르세요.", question:"请问，离这儿最近的医院怎么走？", pinyin:"Qǐngwèn, lí zhèr zuì jìn de yīyuàn zěnme zǒu?", ko:"여기서 가장 가까운 병원은 어떻게 가나요?", answerZh:"不好意思，我也不太知道。你问问别的人吧。", answerPinyin:"Bù hǎoyìsi, wǒ yě bú tài zhīdào. Nǐ wènwen bié de rén ba.", answerKo:"죄송해요, 저도 잘 몰라요. 다른 사람에게 물어보세요.", options:[{zh:"不好意思，我也不太知道。你问问别的人吧。",pinyin:"Bù hǎoyìsi, wǒ yě bú tài zhīdào. Nǐ wènwen bié de rén ba.",ko:"죄송해요, 저도 잘 몰라요. 다른 사람에게 물어보세요."},{zh:"没关系，医院很便宜。",pinyin:"Méiguānxi, yīyuàn hěn piányi.",ko:"괜찮아요, 병원은 아주 저렴해요."},{zh:"我知道，我也去医院吃饭。",pinyin:"Wǒ zhīdào, wǒ yě qù yīyuàn chīfàn.",ko:"저도 알아요, 저도 병원에 밥 먹으러 가요."},{zh:"医院在我家里。",pinyin:"Yīyuàn zài wǒ jiā lǐ.",ko:"병원은 우리 집 안에 있어요."}] }
 ];
 
 const WORD_BANK = [
@@ -210,61 +174,34 @@ function speakChinese(text){
 
 /* ---------- FX rate (Naver first, fallbacks) ---------- */
 async function fetchCnyKrwRate() {
-  // 1) Naver mobile market index endpoint (same source shown in Naver finance)
-  const naverUrl = "https://m.stock.naver.com/front-api/marketIndex/productDetail?category=exchange&reutersCode=FX_CNYKRW"; // Naver finance source
-  const parseNaver = async (res) => {
-    const data = await res.json();
+  const naverUrl = "https://m.stock.naver.com/front-api/marketIndex/productDetail?category=exchange&reutersCode=FX_CNYKRW";
+  const parseNaver = (data) => {
     const r = data && data.result;
     const price = r && (r.closePrice || r.calcPrice);
     if (!price) throw new Error("no price");
-    return { rate: Number(String(price).replace(/,/g, "")), time: r.localTradedAt || null, source: "네이버(하나은행 고시)" };
+    return { rate: Number(String(price).replace(/,/g, "")), time: r.localTradedAt || null, source: "네이버 금융(하나은행 고시)" };
   };
   const attempts = [
-    { name: "네이버", url: naverUrl, parse: parseNaver },
-    { name: "네이버(프록시)", url: "https://corsproxy.io/?url=" + encodeURIComponent(naverUrl), parse: parseNaver },
-    { name: "네이버(프록시2)", url: "https://api.allorigins.win/raw?url=" + encodeURIComponent(naverUrl), parse: parseNaver },
-    {
-      name: "open.er-api",
-      url: "https://open.er-api.com/v6/latest/CNY",
-      parse: async (res) => {
-        const data = await res.json();
-        const rate = data && data.rates && data.rates.KRW;
-        if (typeof rate !== "number") throw new Error("no rate");
-        return { rate, time: data.time_last_update_utc || null, source: "실시간 환율(보조)" };
-      }
-    },
-    {
-      name: "frankfurter",
-      url: "https://api.frankfurter.app/latest?from=CNY&to=KRW",
-      parse: async (res) => {
-        const data = await res.json();
-        const rate = data && data.rates && data.rates.KRW;
-        if (typeof rate !== "number") throw new Error("no rate");
-        return { rate, time: data.date || null, source: "ECB 기준(보조)" };
-      }
-    }
+    { name: "네이버(직접)", run: async () => { const res = await fetch(naverUrl, { headers: { "accept": "application/json" }, cache: "no-store" }); if (!res.ok) throw new Error("http " + res.status); return parseNaver(await res.json()); } },
+    { name: "네이버(jina 프록시)", run: async () => { const url = "https://r.jina.ai/http://m.stock.naver.com/front-api/marketIndex/productDetail?category=exchange&reutersCode=FX_CNYKRW"; const res = await fetch(url, { cache: "no-store" }); if (!res.ok) throw new Error("http " + res.status); const text = await res.text(); const m = text.match(/\{[\s\S]*\"result\"[\s\S]*\}/); if (!m) throw new Error("no json in proxy response"); return parseNaver(JSON.parse(m[0])); } },
+    { name: "네이버(allorigins)", run: async () => { const url = "https://api.allorigins.win/raw?url=" + encodeURIComponent(naverUrl); const res = await fetch(url, { cache: "no-store" }); if (!res.ok) throw new Error("http " + res.status); return parseNaver(await res.json()); } },
+    { name: "exchangerate-api", run: async () => { const res = await fetch("https://open.er-api.com/v6/latest/CNY", { cache: "no-store" }); if (!res.ok) throw new Error("http " + res.status); const data = await res.json(); const rate = data && data.rates && data.rates.KRW; if (typeof rate !== "number") throw new Error("no rate"); return { rate, time: data.time_last_update_utc || null, source: "실시간 환율(보조)" }; } },
+    { name: "currency-api", run: async () => { const res = await fetch("https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cny.json", { cache: "no-store" }); if (!res.ok) throw new Error("http " + res.status); const data = await res.json(); const rate = data && data.cny && data.cny.krw; if (typeof rate !== "number") throw new Error("no rate"); return { rate, time: data.date || null, source: "실시간 환율(보조)" }; } }
   ];
-
   let lastErr = null;
   for (const a of attempts) {
-    try {
-      const res = await fetch(a.url, { cache: "no-store" });
-      if (!res.ok) throw new Error("http " + res.status);
-      const out = await a.parse(res);
-      if (!out || !isFinite(out.rate)) throw new Error("bad rate");
-      return out;
-    } catch (e) { lastErr = e; }
+    try { const result = await a.run(); console.log("[fx] success via", a.name, result); return result; }
+    catch (e) { lastErr = e; console.warn("[fx] failed via", a.name, e); }
   }
-  throw lastErr || new Error("rate unavailable");
+  throw lastErr || new Error("FX rate unavailable");
 }
-
 async function refreshCnyKrwRate() {
   const valueEl = document.getElementById("fxValue");
   const timeEl = document.getElementById("fxTime");
   const srcEl = document.getElementById("fxSource");
   if (!valueEl) return;
   try {
-    valueEl.textContent = "불러오는 중...";
+    valueEl.textContent = "실시간 환율 불러오는 중...";
     const out = await fetchCnyKrwRate();
     valueEl.textContent = `1 CNY = ${out.rate.toFixed(2)} KRW`;
     if (timeEl) {
@@ -682,18 +619,32 @@ function renderDialogueQuestion() {
   $("dlgPrompt").textContent = q.prompt || "상황을 보고 알맞은 답을 고르세요.";
   $("dlgQuestion").textContent = q.question;
   $("dlgPinyin").textContent = q.pinyin || "";
-  $("dlgImage").src = q.image || "";
-  $("dlgImage").alt = q.ko || "대화 학습 그림";
-  $("dlgImageCaption").textContent = q.imageCaption || "";
+
+  // 로컬 사진은 표시하지 않음. 꼭 필요한 경우만 인터넷 이미지 표시.
+  const img = $("dlgImage");
+  const imgWrap = $("dlgImageWrap") || (img ? img.closest(".dialogue-image-wrap") : null);
+  if (img && imgWrap) {
+    if (q.image && /^https?:\/\//i.test(q.image)) {
+      img.src = q.image;
+      img.alt = q.ko || "대화 참고 이미지";
+      const cap = $("dlgImageCaption"); if (cap) cap.textContent = q.imageCaption || "참고 이미지";
+      imgWrap.classList.remove("hidden");
+    } else {
+      img.removeAttribute("src");
+      const cap = $("dlgImageCaption"); if (cap) cap.textContent = "";
+      imgWrap.classList.add("hidden");
+    }
+  }
+
   renderDialogueHint(q, false);
 
-  const optionsEl = $("dlgOptions");
+    const optionsEl = $("dlgOptions");
   optionsEl.innerHTML = "";
   q.options.forEach((opt, i) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "option has-audio";
-    btn.innerHTML = `<span class="opt-zh">${i + 1}. ${escapeHtml(opt.zh)}</span><span class="opt-ko">${escapeHtml(opt.ko || "")}</span><button type="button" class="opt-audio" aria-label="발음 듣기">🔊</button>`;
+    btn.innerHTML = `<span class=\"opt-zh\">${i + 1}. ${escapeHtml(opt.zh)}</span><span class=\"opt-py\">영어 발음(병음): ${escapeHtml(opt.pinyin || "-")}</span><span class=\"opt-ko hidden\">${escapeHtml(opt.ko || "")}</span><button type=\"button\" class=\"opt-audio\" aria-label=\"발음 듣\uAE30\">🔊</button>`;
     const audioBtn = btn.querySelector(".opt-audio");
     audioBtn.addEventListener("click", (e) => { e.stopPropagation(); speakChinese(opt.zh); });
     btn.addEventListener("click", (e) => {
@@ -707,12 +658,19 @@ function renderDialogueQuestion() {
 function renderDialogueHint(q, show) {
   const box = $("dlgHint");
   const btn = $("dlgHintBtn");
-  const text = [q.ko ? `질문 뜻: ${q.ko}` : "", q.answerKo ? `핵심 답변 뜻: ${q.answerKo}` : ""].filter(Boolean).join("\n");
-  if (!text) { box.textContent=""; box.classList.add("hidden"); btn.classList.add("hidden"); return; }
-  btn.classList.remove("hidden");
-  btn.textContent = show ? "해석/힌트 숨기기" : "해석/힌트 보기";
-  box.textContent = text;
-  box.classList.toggle("hidden", !show);
+  const text = q.ko ? `질문 뜻: ${q.ko}` : "";
+  if (!text) {
+    box.textContent = "";
+    box.classList.add("hidden");
+    btn.classList.add("hidden");
+  } else {
+    btn.classList.remove("hidden");
+    btn.textContent = show ? "해석/힌트 숨기기" : "해석/힌트 보기";
+    box.textContent = text;
+    box.classList.toggle("hidden", !show);
+  }
+  // 답안 한글 해석은 힌트를 누르면만 표시
+  document.querySelectorAll("#dlgOptions .opt-ko").forEach(el => el.classList.toggle("hidden", !show));
 }
 function onSelectDialogueOption(selectedOpt, selectedBtn) {
   if (state.answered) return;
@@ -730,19 +688,20 @@ function onSelectDialogueOption(selectedOpt, selectedBtn) {
   });
   const reveal = $("dlgAnswerReveal");
   reveal.innerHTML = `
-    <div class="ar-line"><span class="ar-zh speakable" id="dlgRevealQ">${escapeHtml(q.question)}</span> <button type="button" class="speak-btn" id="dlgRevealQSpeak">🔊 질문</button></div>
-    <div class="ar-line ar-ko">질문 뜻: ${escapeHtml(q.ko || "-")}</div>
-    <div class="ar-line" style="margin-top:8px;"><span class="ar-zh speakable" id="dlgRevealA">${escapeHtml(q.answerZh)}</span> <button type="button" class="speak-btn" id="dlgRevealASpeak">🔊 정답</button></div>
-    <div class="ar-line ar-ko">${escapeHtml(q.answerPinyin || "")}</div>
-    <div class="ar-line ar-ko">답변 뜻: ${escapeHtml(q.answerKo || "-")}</div>
+    <div class=\"ar-line\"><span class=\"ar-zh speakable\" id=\"dlgRevealQ\">${escapeHtml(q.question)}</span> <button type=\"button\" class=\"speak-btn\" id=\"dlgRevealQSpeak\">🔊 질문</button></div>
+    <div class=\"ar-line ar-ko\">질문 영어 발음(병음): ${escapeHtml(q.pinyin || "-")}</div>
+    <div class=\"ar-line ar-ko\">질문 뜻: ${escapeHtml(q.ko || "-")}</div>
+    <div class=\"ar-line\" style=\"margin-top:8px;\"><span class=\"ar-zh speakable\" id=\"dlgRevealA\">${escapeHtml(q.answerZh)}</span> <button type=\"button\" class=\"speak-btn\" id=\"dlgRevealASpeak\">🔊 정답</button></div>
+    <div class=\"ar-line ar-ko\">답변 영어 발음(병음): ${escapeHtml(q.answerPinyin || "-")}</div>
+    <div class=\"ar-line ar-ko\">답변 뜻: ${escapeHtml(q.answerKo || "-")}</div>
   `;
   reveal.classList.remove("hidden");
   const qEl = document.getElementById("dlgRevealQ"); if (qEl) qEl.onclick = () => speakChinese(q.question);
   const qs = document.getElementById("dlgRevealQSpeak"); if (qs) qs.onclick = () => speakChinese(q.question);
   const aEl = document.getElementById("dlgRevealA"); if (aEl) aEl.onclick = () => speakChinese(q.answerZh);
   const as = document.getElementById("dlgRevealASpeak"); if (as) as.onclick = () => speakChinese(q.answerZh);
-  state.hintShown = true;
-  renderDialogueHint(q, true);
+  // 채점 후에도 답안 한글해석은 힌트 버튼으로 다시 확인
+  renderDialogueHint(q, false);
 
   const store = loadStore();
   const user = getUserData(store, state.currentUser.id);
@@ -943,29 +902,88 @@ function showResult() {
 /* ---------- search ---------- */
 function renderWordSearchResults(query) {
   const wrap = $("wordSearchResults");
-  const q = String(query || "").trim().toLowerCase();
+  const q = String(query || "").trim();
   if (!q) {
-    wrap.innerHTML = `<div class="empty-box">한국어 뜻을 입력하면 중국어 한자/발음을 보여줍니다.</div>`;
+    wrap.innerHTML = `<div class=\"empty-box\">한국어 뜻(또는 중국어/병음)을 입력하면 결과를 보여줍니다. (내장 단어가 아니어도 한국어 단어는 외부 검색 시도)</div>`;
     return;
   }
-  const results = WORD_BANK.filter(w => (w.meaning || "").toLowerCase().includes(q) || (w.hanzi||"").includes(q) || (w.pinyin||"").toLowerCase().includes(q)).slice(0, 20);
-  if (!results.length) {
-    wrap.innerHTML = `<div class="empty-box">검색 결과가 없습니다. 다른 뜻(예: 회사, 준비, 확인)으로 검색해보세요.</div>`;
-    return;
-  }
-  wrap.innerHTML = results.map(w => `
-    <div class="search-item">
-      <div>
-        <div class="zh speakable" data-speak="${escapeHtml(w.hanzi)}">${escapeHtml(w.hanzi)}</div>
-        <div class="py speakable" data-speak="${escapeHtml(w.hanzi)}">${escapeHtml(w.pinyin)}</div>
-        <div class="ko">${escapeHtml(w.meaning)}</div>
-        <div class="meta">${formatCharGloss(w.chars || [])}</div>
+  const qLower = q.toLowerCase();
+  const local = WORD_BANK.filter(w => (w.meaning || "").toLowerCase().includes(qLower) || (w.hanzi||"").includes(q) || (w.pinyin||"").toLowerCase().includes(qLower)).slice(0, 20);
+  const renderLocal = () => local.map(w => `
+      <div class=\"search-item\">
+        <div>
+          <div class=\"zh speakable\" data-speak=\"${escapeHtml(w.hanzi)}\">${escapeHtml(w.hanzi)}</div>
+          <div class=\"py speakable\" data-speak=\"${escapeHtml(w.hanzi)}\">${escapeHtml(w.pinyin)}</div>
+          <div class=\"ko\">${escapeHtml(w.meaning)}</div>
+          <div class=\"meta\">${formatCharGloss(w.chars || [])}</div>
+        </div>
+        <button type=\"button\" class=\"search-audio\" data-speak=\"${escapeHtml(w.hanzi)}\" aria-label=\"발음 듣\uAE30\">🔊</button>
       </div>
-      <button type="button" class="search-audio" data-speak="${escapeHtml(w.hanzi)}" aria-label="발음 듣기">🔊</button>
-    </div>
-  `).join("");
-  wrap.querySelectorAll("[data-speak]").forEach(el => {
-    el.addEventListener("click", () => speakChinese(el.getAttribute("data-speak")));
+    `).join("");
+  if (local.length) {
+    wrap.innerHTML = renderLocal();
+    wrap.querySelectorAll("[data-speak]").forEach(el => el.addEventListener("click", () => speakChinese(el.getAttribute("data-speak"))));
+  } else {
+    wrap.innerHTML = `<div class=\"empty-box\">내장 단어에서 못 찾았어요. 외부 사전/번역에서 \"${escapeHtml(q)}\"를 검색하는 중...</div>`;
+  }
+
+  // 한국어 검색어면 내장 단어가 아니어도 외부 번역으로 검색 가능하게 함
+  const hasKorean = /[\uAC00-\uD7A3]/.test(q);
+  const hasChinese = /[\u3400-\u9fff]/.test(q);
+  if (!hasKorean || hasChinese) return;
+
+  const seq = (state._searchSeq || 0) + 1;
+  state._searchSeq = seq;
+
+  const fetchExternal = async () => {
+    try {
+      const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=ko&tl=zh-CN&dt=t&q=${encodeURIComponent(q)}`, { cache: "no-store" });
+      if (r.ok) {
+        const data = await r.json();
+        const txt = data && data[0] ? String(data[0].map(x => (x && x[0]) ? x[0] : "").join("")).trim() : "";
+        if (txt && !/PLEASE SELECT/i.test(txt)) return { text: txt, source: "Google 번역(웹)" };
+      }
+    } catch (_) {}
+    try {
+      const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=ko|zh-CN`, { cache: "no-store" });
+      if (r.ok) {
+        const data = await r.json();
+        const txt = (data && data.responseData && data.responseData.translatedText) ? String(data.responseData.translatedText) : "";
+        const clean = txt.replace(/<[^>]*>/g, "").trim();
+        if (clean && !/PLEASE SELECT/i.test(clean) && !/^MYMEMORY WARNING/i.test(clean)) return { text: clean, source: "MyMemory" };
+      }
+    } catch (_) {}
+    return null;
+  };
+
+  fetchExternal().then(ext => {
+    if (state._searchSeq !== seq) return;
+    if (!ext) {
+      if (!local.length) wrap.innerHTML = `<div class=\"empty-box\">검색 결과가 없습니다. 다른 표현으로 검색해보세요. (내장 단어가 아니면 네트워크/브라우저 제한으로 외부 검색이 실패할 수 있어요)</div>`;
+      return;
+    }
+    const clean = ext.text.replace(/<[^>]*>/g, "").trim();
+    if (local.some(w => w.hanzi === clean)) return;
+    const extHtml = `
+      <div class=\"search-item ext\">
+        <div>
+          <div class=\"zh speakable\" data-speak=\"${escapeHtml(clean)}\">${escapeHtml(clean)}</div>
+          <div class=\"py\">중국어 번역 결과 (발음은 🔊로 듣\uAE30)</div>
+          <div class=\"ko\">${escapeHtml(q)} (한국\uC5B4 입력)</div>
+          <div class=\"meta\">외부 검\uC0C9 결과 (${escapeHtml(ext.source)}) · 클릭/🔊로 발음 재생 · 내장 HSK 단어가 아니어\uB3C4 검색 가\uB2A5</div>
+        </div>
+        <button type=\"button\" class=\"search-audio\" data-speak=\"${escapeHtml(clean)}\" aria-label=\"발음 듣\uAE30\">🔊</button>
+      </div>`;
+    if (local.length) wrap.insertAdjacentHTML("beforeend", extHtml);
+    else wrap.innerHTML = extHtml;
+    wrap.querySelectorAll("[data-speak]").forEach(el => {
+      if (el.dataset.boundSpeak) return;
+      el.dataset.boundSpeak = "1";
+      el.addEventListener("click", () => speakChinese(el.getAttribute("data-speak")));
+    });
+  }).catch(() => {
+    if (state._searchSeq !== seq) return;
+    if (!local.length) wrap.innerHTML = `<div class=\"empty-box\">외부 사전 검색에 실패했습니다. 네트워크 상태를 확인하거나 다른 단어로 시도해주세\uC694.</div>`;
   });
 }
 
